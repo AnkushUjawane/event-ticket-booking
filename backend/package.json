@@ -6,12 +6,17 @@
     "dev": "ts-node-dev --respawn src/server.ts",
     "build": "tsc",
     "start": "node dist/src/server.js",
-    "test": "jest --coverage"
+    "test": "jest --coverage",
+    "db:migrate": "prisma migrate dev",
+    "db:deploy": "prisma migrate deploy",
+    "db:test:migrate": "DATABASE_URL=postgresql://ticket:ticket@localhost:5432/ticket_test prisma migrate deploy",
+    "db:studio": "prisma studio"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "@prisma/client": "^6.19.3",
     "cors": "^2.8.6",
     "dotenv": "^18.0.10",
     "express": "^5.3.0"
@@ -23,6 +28,7 @@
     "@types/node": "^26.6.12",
     "@types/supertest": "^7.2.1",
     "jest": "^30.5.2",
+    "prisma": "^6.19.3",
     "supertest": "^7.3.2",
     "ts-jest": "^29.4.15",
     "ts-node-dev": "^2.0.0",
