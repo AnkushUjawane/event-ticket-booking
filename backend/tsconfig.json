@@ -9,5 +9,9 @@
     "skipLibCheck": true,
     "resolveJsonModule": true
   },
-  "include": ["src", "tests"]
+  "include": [
+    "src",
+    "tests",
+    "prisma/seed.ts"
+  ]
 }

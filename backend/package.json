@@ -10,7 +10,9 @@
     "db:migrate": "prisma migrate dev",
     "db:deploy": "prisma migrate deploy",
     "db:test:migrate": "DATABASE_URL=postgresql://ticket:ticket@localhost:5432/ticket_test prisma migrate deploy",
-    "db:studio": "prisma studio"
+    "db:studio": "prisma studio",
+    "seed": "ts-node prisma/seed.ts",
+    "test:report": "../scripts/test-report.sh"
   },
   "keywords": [],
   "author": "",
@@ -35,6 +37,7 @@
     "prisma": "^6.19.3",
     "supertest": "^7.3.2",
     "ts-jest": "^29.4.15",
+    "ts-node": "^10.9.2",
     "ts-node-dev": "^2.0.0",
     "typescript": "5.6"
   }
