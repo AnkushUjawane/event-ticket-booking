@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
+import { useEscape } from '../hooks/useEscape';
 import { formatDateTime, formatPrice } from '../lib/format';
 import { clampTickets } from '../lib/tickets';
 import type { EventItem } from '../types';
@@ -16,13 +17,7 @@ export function BookModal({ event, busy = false, error, onConfirm, onClose }: Pr
   const [tickets, setTickets] = useState(1);
   const count = clampTickets(tickets, event.seatsAvailable);
 
-  useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    document.addEventListener('keydown', onKeyDown);
-    return () => document.removeEventListener('keydown', onKeyDown);
-  }, [onClose]);
+  useEscape(onClose);
 
   const total = Math.round(event.price * count * 100) / 100;
 

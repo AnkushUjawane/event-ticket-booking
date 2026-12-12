@@ -1,4 +1,5 @@
-import { FormEvent, useEffect, useState } from 'react';
+import { FormEvent, useState } from 'react';
+import { useEscape } from '../hooks/useEscape';
 import type { EventItem } from '../types';
 
 interface Props {
@@ -13,13 +14,7 @@ export function AddSeatsDialog({ event, busy, error, onSubmit, onClose }: Props)
   const [value, setValue] = useState('');
   const [validation, setValidation] = useState('');
 
-  useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    document.addEventListener('keydown', onKeyDown);
-    return () => document.removeEventListener('keydown', onKeyDown);
-  }, [onClose]);
+  useEscape(onClose);
 
   const submit = (e: FormEvent) => {
     e.preventDefault();

@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEscape } from '../hooks/useEscape';
 
 interface Props {
   title: string;
@@ -12,13 +12,7 @@ interface Props {
 }
 
 export function ConfirmDialog({ title, message, confirmLabel, cancelLabel, busy = false, danger = true, onConfirm, onCancel }: Props) {
-  useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onCancel();
-    };
-    document.addEventListener('keydown', onKeyDown);
-    return () => document.removeEventListener('keydown', onKeyDown);
-  }, [onCancel]);
+  useEscape(onCancel);
 
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/60 p-4 backdrop-blur-sm sm:items-center" onClick={onCancel}>
