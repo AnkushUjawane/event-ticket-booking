@@ -2,6 +2,7 @@ import { Event as EventRecord, Prisma } from '@prisma/client';
 import { z } from 'zod';
 import { prisma } from '../db';
 import { conflict, notFound } from '../errors';
+import { isPrismaError } from '../prismaErrors';
 
 const DUPLICATE_CODE_MESSAGE = 'Event code already exists. Please choose a unique event code.';
 
@@ -50,7 +51,7 @@ export async function createEvent(input: z.infer<typeof createEventSchema>) {
   try {
     return serializeEvent(await prisma.event.create({ data: input }));
   } catch (e) {
-    if (e instanceof Prisma.PrismaClientKnownRequestError && e.code === 'P2002') throw conflict(DUPLICATE_CODE_MESSAGE);
+    if (isPrismaError(e, 'P2002')) throw conflict(DUPLICATE_CODE_MESSAGE);
     throw e;
   }
 }
@@ -88,8 +89,8 @@ export async function updateEvent(id: string, input: z.infer<typeof updateEventS
   try {
     return serializeEvent(await prisma.event.update({ where: { id }, data: input }));
   } catch (e) {
-    if (e instanceof Prisma.PrismaClientKnownRequestError && e.code === 'P2002') throw conflict(DUPLICATE_CODE_MESSAGE);
-    if (e instanceof Prisma.PrismaClientKnownRequestError && e.code === 'P2025') throw notFound('Event not found');
+    if (isPrismaError(e, 'P2002')) throw conflict(DUPLICATE_CODE_MESSAGE);
+    if (isPrismaError(e, 'P2025')) throw notFound('Event not found');
     throw e;
   }
 }
@@ -98,8 +99,8 @@ export async function deleteEvent(id: string) {
   try {
     await prisma.event.delete({ where: { id } });
   } catch (e) {
-    if (e instanceof Prisma.PrismaClientKnownRequestError && e.code === 'P2025') throw notFound('Event not found');
-    if (e instanceof Prisma.PrismaClientKnownRequestError && e.code === 'P2003') {
+    if (isPrismaError(e, 'P2025')) throw notFound('Event not found');
+    if (isPrismaError(e, 'P2003')) {
       throw conflict('Event has bookings and cannot be deleted');
     }
     throw e;
