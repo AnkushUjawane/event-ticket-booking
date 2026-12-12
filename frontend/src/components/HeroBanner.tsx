@@ -1,4 +1,6 @@
-export function HeroBanner() {
+import type { ReactNode } from 'react';
+
+export function HeroBanner({ children }: { children?: ReactNode }) {
   return (
     <section className="bg-gradient-to-br from-indigo-600 via-violet-600 to-fuchsia-600 text-white">
       <div className="mx-auto max-w-6xl px-4 py-14 sm:py-20">
@@ -8,6 +10,7 @@ export function HeroBanner() {
         <p className="mt-4 max-w-xl text-lg text-indigo-100">
           Concerts, conferences, sports and theatre. Pick your seats and book in seconds.
         </p>
+        {children && <div className="mt-8 flex flex-wrap gap-3">{children}</div>}
       </div>
     </section>
   );
