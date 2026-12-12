@@ -106,3 +106,20 @@ export async function deleteEvent(id: string) {
     throw e;
   }
 }
+
+export const addSeatsSchema = z.object({
+  seats: z
+    .number({ message: 'Seats must be a number' })
+    .int('Seats must be a whole number')
+    .min(1, 'Seats must be at least 1')
+    .max(1000000, 'Too many seats'),
+});
+
+export async function addSeats(id: string, seats: number) {
+  try {
+    return serializeEvent(await prisma.event.update({ where: { id }, data: { seatsAvailable: { increment: seats } } }));
+  } catch (e) {
+    if (isPrismaError(e, 'P2025')) throw notFound('Event not found');
+    throw e;
+  }
+}
