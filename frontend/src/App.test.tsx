@@ -1,34 +1,33 @@
-import { render, screen } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
-import App from './App';
-
-const renderAt = (path: string) =>
-  render(
-    <MemoryRouter initialEntries={[path]}>
-      <App />
-    </MemoryRouter>,
-  );
+import { screen } from '@testing-library/react';
+import { renderApp } from './testRender';
 
 describe('App', () => {
   it('renders the brand name', () => {
-    renderAt('/');
+    renderApp('/');
     expect(screen.getByRole('link', { name: /eventify/i })).toBeInTheDocument();
   });
 
+  it('welcomes guests with the hero and calls to action', () => {
+    renderApp('/');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/unforgettable/i);
+    expect(screen.getByRole('link', { name: 'Get started' })).toHaveAttribute('href', '/register');
+    expect(screen.getByRole('link', { name: 'I already have an account' })).toHaveAttribute('href', '/login');
+  });
+
   it('shows the sign in page at /login', () => {
-    renderAt('/login');
+    renderApp('/login');
     expect(screen.getByRole('heading', { name: 'Welcome back' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Create one' })).toHaveAttribute('href', '/register');
   });
 
   it('shows the registration page at /register', () => {
-    renderAt('/register');
+    renderApp('/register');
     expect(screen.getByRole('heading', { name: 'Create your account' })).toBeInTheDocument();
     expect(screen.getByLabelText('Name')).toBeInTheDocument();
   });
 
-  it('shows the hero on the home page', () => {
-    renderAt('/');
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/unforgettable/i);
+  it('shows a not found page for unknown routes', () => {
+    renderApp('/nowhere');
+    expect(screen.getByRole('heading', { name: 'Page not found' })).toBeInTheDocument();
   });
 });
