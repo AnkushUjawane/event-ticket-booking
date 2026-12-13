@@ -19,7 +19,7 @@ export default defineConfig({
       url: 'http://localhost:4100/api/health',
       env: { ...baseEnv, DATABASE_URL, JWT_SECRET: 'e2e-secret', PORT: '4100' },
       reuseExistingServer: false,
-      timeout: 90000,
+      timeout: 180000,
     },
     {
       command: 'npx vite --port 5174 --strictPort',
@@ -27,7 +27,7 @@ export default defineConfig({
       url: 'http://localhost:5174',
       env: { ...baseEnv, VITE_API_TARGET: 'http://localhost:4100' },
       reuseExistingServer: false,
-      timeout: 90000,
+      timeout: 180000,
     },
   ],
 });

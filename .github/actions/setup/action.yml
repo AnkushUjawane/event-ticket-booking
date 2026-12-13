@@ -1,0 +1,30 @@
+name: Set up project
+description: Install Node, restore the npm cache, install every package and generate the Prisma client
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version-file: .nvmrc
+        cache: npm
+        cache-dependency-path: |
+          package-lock.json
+          backend/package-lock.json
+          frontend/package-lock.json
+          e2e/package-lock.json
+
+    - name: Install dependencies
+      shell: bash
+      run: |
+        npm ci
+        npm ci --prefix backend
+        npm ci --prefix frontend
+        npm ci --prefix e2e
+
+    - name: Generate the Prisma client
+      shell: bash
+      working-directory: backend
+      env:
+        DATABASE_URL: postgresql://ticket:ticket@localhost:5432/ticket_test
+      run: npx prisma generate
