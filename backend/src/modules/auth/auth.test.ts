@@ -25,7 +25,9 @@ describe('POST /api/auth/register', () => {
   });
 
   it('normalises the email to lower case', async () => {
-    const res = await request(app).post('/api/auth/register').send({ ...credentials, email: 'ASHA@Example.com' });
+    const res = await request(app)
+      .post('/api/auth/register')
+      .send({ ...credentials, email: 'ASHA@Example.com' });
     expect(res.body.user.email).toBe('asha@example.com');
   });
 
@@ -42,13 +44,17 @@ describe('POST /api/auth/register', () => {
     ['short password', { password: '123' }],
     ['missing password', { password: undefined }],
   ])('rejects invalid input: %s', async (_label, override) => {
-    const res = await request(app).post('/api/auth/register').send({ ...credentials, ...override });
+    const res = await request(app)
+      .post('/api/auth/register')
+      .send({ ...credentials, ...override });
     expect(res.status).toBe(400);
     expect(res.body.error).toBeDefined();
   });
 
   it('ignores a client supplied role so nobody can self-promote to admin', async () => {
-    const res = await request(app).post('/api/auth/register').send({ ...credentials, role: 'ADMIN' });
+    const res = await request(app)
+      .post('/api/auth/register')
+      .send({ ...credentials, role: 'ADMIN' });
     expect(res.body.user.role).toBe('USER');
   });
 
@@ -64,7 +70,9 @@ describe('POST /api/auth/login', () => {
   });
 
   it('returns a JWT and the user for valid credentials', async () => {
-    const res = await request(app).post('/api/auth/login').send({ email: credentials.email, password: credentials.password });
+    const res = await request(app)
+      .post('/api/auth/login')
+      .send({ email: credentials.email, password: credentials.password });
     expect(res.status).toBe(200);
     expect(typeof res.body.token).toBe('string');
     expect(res.body.user.email).toBe(credentials.email);
@@ -72,25 +80,35 @@ describe('POST /api/auth/login', () => {
   });
 
   it('puts the user id and role in the token', async () => {
-    const res = await request(app).post('/api/auth/login').send({ email: credentials.email, password: credentials.password });
+    const res = await request(app)
+      .post('/api/auth/login')
+      .send({ email: credentials.email, password: credentials.password });
     const payload = jwt.decode(res.body.token) as { sub: string; role: string };
     expect(payload.sub).toBe(res.body.user.id);
     expect(payload.role).toBe('USER');
   });
 
   it('is case-insensitive for the email', async () => {
-    const res = await request(app).post('/api/auth/login').send({ email: 'ASHA@example.com', password: credentials.password });
+    const res = await request(app)
+      .post('/api/auth/login')
+      .send({ email: 'ASHA@example.com', password: credentials.password });
     expect(res.status).toBe(200);
   });
 
   it('rejects a wrong password with 401', async () => {
-    const res = await request(app).post('/api/auth/login').send({ email: credentials.email, password: 'wrong-password' });
+    const res = await request(app)
+      .post('/api/auth/login')
+      .send({ email: credentials.email, password: 'wrong-password' });
     expect(res.status).toBe(401);
   });
 
   it('gives the same message for an unknown email so accounts cannot be enumerated', async () => {
-    const wrongPassword = await request(app).post('/api/auth/login').send({ email: credentials.email, password: 'wrong-password' });
-    const unknownEmail = await request(app).post('/api/auth/login').send({ email: 'nobody@example.com', password: 'Password123' });
+    const wrongPassword = await request(app)
+      .post('/api/auth/login')
+      .send({ email: credentials.email, password: 'wrong-password' });
+    const unknownEmail = await request(app)
+      .post('/api/auth/login')
+      .send({ email: 'nobody@example.com', password: 'Password123' });
     expect(unknownEmail.status).toBe(401);
     expect(unknownEmail.body.error).toBe(wrongPassword.body.error);
   });
@@ -104,7 +122,9 @@ describe('POST /api/auth/login', () => {
 describe('GET /api/auth/me', () => {
   const login = async () => {
     await request(app).post('/api/auth/register').send(credentials);
-    const res = await request(app).post('/api/auth/login').send({ email: credentials.email, password: credentials.password });
+    const res = await request(app)
+      .post('/api/auth/login')
+      .send({ email: credentials.email, password: credentials.password });
     return res.body as { token: string; user: { id: string } };
   };
 

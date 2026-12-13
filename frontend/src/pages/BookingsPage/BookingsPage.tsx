@@ -14,7 +14,9 @@ const ticketsLabel = (count: number) => `${count} ticket${count === 1 ? '' : 's'
 function StatusBadge({ status }: { status: Booking['status'] }) {
   const confirmed = status === 'CONFIRMED';
   return (
-    <span className={`rounded-full px-3 py-1 text-xs font-semibold ${confirmed ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-200 text-slate-600'}`}>
+    <span
+      className={`rounded-full px-3 py-1 text-xs font-semibold ${confirmed ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-200 text-slate-600'}`}
+    >
       {confirmed ? 'Confirmed' : 'Cancelled'}
     </span>
   );
@@ -80,7 +82,12 @@ export function BookingsPage() {
                 <div className="flex items-center gap-4">
                   <p className="text-xl font-extrabold text-slate-900">{formatPrice(booking.totalPrice)}</p>
                   {booking.canCancel && (
-                    <button type="button" className="btn-ghost" aria-label={`Cancel booking for ${booking.event.name}`} onClick={() => setTarget(booking)}>
+                    <button
+                      type="button"
+                      className="btn-ghost"
+                      aria-label={`Cancel booking for ${booking.event.name}`}
+                      onClick={() => setTarget(booking)}
+                    >
                       Cancel
                     </button>
                   )}

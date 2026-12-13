@@ -35,7 +35,12 @@ describe('createEventSchema', () => {
   });
 
   it('trims text and lower-cases the category', () => {
-    const parsed = createEventSchema.parse({ ...validEvent(), code: ' EVT-1 ', name: ' Rock Night ', category: ' CONCERT ' });
+    const parsed = createEventSchema.parse({
+      ...validEvent(),
+      code: ' EVT-1 ',
+      name: ' Rock Night ',
+      category: ' CONCERT ',
+    });
     expect(parsed).toMatchObject({ code: 'EVT-1', name: 'Rock Night', category: 'concert' });
   });
 
@@ -89,7 +94,12 @@ describe('searchSchema', () => {
   });
 
   it('coerces numbers and dates from query strings', () => {
-    const parsed = searchSchema.parse({ minPrice: '10', maxPrice: '99.5', from: '2027-01-01T00:00:00.000Z', to: '2027-02-01T00:00:00.000Z' });
+    const parsed = searchSchema.parse({
+      minPrice: '10',
+      maxPrice: '99.5',
+      from: '2027-01-01T00:00:00.000Z',
+      to: '2027-02-01T00:00:00.000Z',
+    });
     expect(parsed.minPrice).toBe(10);
     expect(parsed.maxPrice).toBe(99.5);
     expect(parsed.from).toBeInstanceOf(Date);
@@ -111,11 +121,15 @@ describe('searchSchema', () => {
   });
 
   it('rejects a start date after the end date', () => {
-    expect(firstMessage(searchSchema, { from: '2027-03-01T00:00:00.000Z', to: '2027-02-01T00:00:00.000Z' })).toMatch(/from must not be after to/i);
+    expect(firstMessage(searchSchema, { from: '2027-03-01T00:00:00.000Z', to: '2027-02-01T00:00:00.000Z' })).toMatch(
+      /from must not be after to/i,
+    );
   });
 
   it('rejects a minimum price above the maximum', () => {
-    expect(firstMessage(searchSchema, { minPrice: '100', maxPrice: '10' })).toMatch(/minPrice must not exceed maxPrice/i);
+    expect(firstMessage(searchSchema, { minPrice: '100', maxPrice: '10' })).toMatch(
+      /minPrice must not exceed maxPrice/i,
+    );
   });
 });
 

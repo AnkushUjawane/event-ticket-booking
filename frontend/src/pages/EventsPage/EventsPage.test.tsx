@@ -3,8 +3,22 @@ import userEvent from '@testing-library/user-event';
 import { renderApp } from '../../testing/testRender';
 import { makeBooking, makeEvent, makeUser, requestsTo } from '../../testing/testUtils';
 
-const jazz = makeEvent({ id: 'e1', code: 'JZ-1', name: 'Jazz Evening', venue: 'Blue Hall', category: 'concert', price: 300 });
-const derby = makeEvent({ id: 'e2', code: 'SP-1', name: 'City Derby', venue: 'Stadium', category: 'sports', price: 600 });
+const jazz = makeEvent({
+  id: 'e1',
+  code: 'JZ-1',
+  name: 'Jazz Evening',
+  venue: 'Blue Hall',
+  category: 'concert',
+  price: 300,
+});
+const derby = makeEvent({
+  id: 'e2',
+  code: 'SP-1',
+  name: 'City Derby',
+  venue: 'Stadium',
+  category: 'sports',
+  price: 600,
+});
 const person = makeUser();
 
 describe('events dashboard', () => {
@@ -24,7 +38,10 @@ describe('events dashboard', () => {
     let calls = 0;
     renderApp('/', {
       user: person,
-      routes: { 'GET /api/events': () => (calls++ === 0 ? { status: 500, body: { error: 'Database is down' } } : { body: [jazz] }) },
+      routes: {
+        'GET /api/events': () =>
+          calls++ === 0 ? { status: 500, body: { error: 'Database is down' } } : { body: [jazz] },
+      },
     });
     expect(await screen.findByRole('alert')).toHaveTextContent('Database is down');
     await userEvent.click(screen.getByRole('button', { name: 'Try again' }));
@@ -62,7 +79,9 @@ describe('searching and filtering', () => {
     await userEvent.type(screen.getByLabelText('Min price'), '100');
     await userEvent.type(screen.getByLabelText('Max price'), '500');
     await userEvent.click(screen.getByRole('button', { name: 'Search' }));
-    await waitFor(() => expect(requestsTo(fetchMock, 'GET /api/events/search?minPrice=100&maxPrice=500')).toHaveLength(1));
+    await waitFor(() =>
+      expect(requestsTo(fetchMock, 'GET /api/events/search?minPrice=100&maxPrice=500')).toHaveLength(1),
+    );
   });
 
   it('says so when nothing matches', async () => {
@@ -148,7 +167,10 @@ describe('booking tickets', () => {
       user: person,
       routes: {
         'GET /api/events': () => ({ body: loads++ === 0 ? [jazz] : [] }),
-        'POST /api/events/e1/book': { status: 409, body: { error: 'This event has already started and cannot be booked' } },
+        'POST /api/events/e1/book': {
+          status: 409,
+          body: { error: 'This event has already started and cannot be booked' },
+        },
       },
     });
     await bookFirst();

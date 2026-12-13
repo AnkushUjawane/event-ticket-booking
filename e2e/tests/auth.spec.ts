@@ -47,7 +47,15 @@ test.describe('authentication', () => {
     const context = await request.newContext();
     const response = await context.post(`${API_URL}/events`, {
       headers: { Authorization: `Bearer ${token}` },
-      data: { code: 'NOPE', name: 'x', venue: 'x', category: 'concert', startsAt: new Date(Date.now() + 86400000).toISOString(), price: 1, seatsAvailable: 1 },
+      data: {
+        code: 'NOPE',
+        name: 'x',
+        venue: 'x',
+        category: 'concert',
+        startsAt: new Date(Date.now() + 86400000).toISOString(),
+        price: 1,
+        seatsAvailable: 1,
+      },
     });
     expect(response.status()).toBe(403);
     await context.dispose();

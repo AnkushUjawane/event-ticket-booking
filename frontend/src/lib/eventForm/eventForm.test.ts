@@ -64,6 +64,11 @@ describe('form values', () => {
 
   it('prefills the form from an event', () => {
     const event = makeEvent({ price: 99.5, seatsAvailable: 7 });
-    expect(toFormValues(event)).toMatchObject({ code: 'EVT-1', name: 'Rock Night', price: '99.5', seatsAvailable: '7' });
+    expect(toFormValues(event)).toMatchObject({
+      code: 'EVT-1',
+      name: 'Rock Night',
+      price: '99.5',
+      seatsAvailable: '7',
+    });
   });
 });

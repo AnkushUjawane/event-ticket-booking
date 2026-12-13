@@ -10,7 +10,15 @@ export interface FilterValues {
   maxPrice: string;
 }
 
-export const emptyFilters: FilterValues = { name: '', venue: '', category: '', from: '', to: '', minPrice: '', maxPrice: '' };
+export const emptyFilters: FilterValues = {
+  name: '',
+  venue: '',
+  category: '',
+  from: '',
+  to: '',
+  minPrice: '',
+  maxPrice: '',
+};
 
 export const hasActiveFilters = (filters: FilterValues) => Object.values(filters).some((value) => value.trim() !== '');
 

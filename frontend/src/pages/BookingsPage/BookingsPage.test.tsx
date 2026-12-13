@@ -25,7 +25,10 @@ const rowFor = (name: string) => within(screen.getByRole('heading', { name }).cl
 
 describe('My Bookings page', () => {
   it('lists bookings with their details and status', async () => {
-    renderApp('/bookings', { user: person, routes: { 'GET /api/bookings/me': { body: [upcoming, cancelled, started] } } });
+    renderApp('/bookings', {
+      user: person,
+      routes: { 'GET /api/bookings/me': { body: [upcoming, cancelled, started] } },
+    });
     await screen.findByRole('heading', { name: 'Rock Night' });
     expect(rowFor('Rock Night').getByText('2 tickets')).toBeInTheDocument();
     expect(rowFor('Rock Night').getByText('₹200')).toBeInTheDocument();
@@ -35,7 +38,10 @@ describe('My Bookings page', () => {
   });
 
   it('offers cancellation only where the booking can still be cancelled', async () => {
-    renderApp('/bookings', { user: person, routes: { 'GET /api/bookings/me': { body: [upcoming, cancelled, started] } } });
+    renderApp('/bookings', {
+      user: person,
+      routes: { 'GET /api/bookings/me': { body: [upcoming, cancelled, started] } },
+    });
     await screen.findByRole('heading', { name: 'Rock Night' });
     expect(screen.getAllByRole('button', { name: /^cancel booking for/i })).toHaveLength(1);
     expect(screen.getByRole('button', { name: 'Cancel booking for Rock Night' })).toBeInTheDocument();
@@ -47,7 +53,9 @@ describe('My Bookings page', () => {
     const fetchMock = renderApp('/bookings', {
       user: person,
       routes: {
-        'GET /api/bookings/me': () => ({ body: [loads++ === 0 ? upcoming : { ...upcoming, status: 'CANCELLED', canCancel: false }] }),
+        'GET /api/bookings/me': () => ({
+          body: [loads++ === 0 ? upcoming : { ...upcoming, status: 'CANCELLED', canCancel: false }],
+        }),
         'POST /api/bookings/b1/cancel': { body: { ...upcoming, status: 'CANCELLED', canCancel: false } },
       },
     });
@@ -63,7 +71,10 @@ describe('My Bookings page', () => {
   });
 
   it('does nothing when the user keeps the booking', async () => {
-    const fetchMock = renderApp('/bookings', { user: person, routes: { 'GET /api/bookings/me': { body: [upcoming] } } });
+    const fetchMock = renderApp('/bookings', {
+      user: person,
+      routes: { 'GET /api/bookings/me': { body: [upcoming] } },
+    });
     await userEvent.click(await screen.findByRole('button', { name: 'Cancel booking for Rock Night' }));
     await userEvent.click(await screen.findByRole('button', { name: 'Keep booking' }));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
@@ -94,7 +105,10 @@ describe('My Bookings page', () => {
   });
 
   it('shows a load error', async () => {
-    renderApp('/bookings', { user: person, routes: { 'GET /api/bookings/me': { status: 500, body: { error: 'Database is down' } } } });
+    renderApp('/bookings', {
+      user: person,
+      routes: { 'GET /api/bookings/me': { status: 500, body: { error: 'Database is down' } } },
+    });
     expect(await screen.findByRole('alert')).toHaveTextContent('Database is down');
   });
 });

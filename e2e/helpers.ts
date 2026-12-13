@@ -14,7 +14,10 @@ const call = async <T>(method: 'get' | 'post', path: string, data?: unknown, tok
   });
   const body = await response.json().catch(() => ({}));
   await context.dispose();
-  expect(response.ok(), `${method.toUpperCase()} ${path} returned ${response.status()}: ${JSON.stringify(body)}`).toBeTruthy();
+  expect(
+    response.ok(),
+    `${method.toUpperCase()} ${path} returned ${response.status()}: ${JSON.stringify(body)}`,
+  ).toBeTruthy();
   return body as T;
 };
 

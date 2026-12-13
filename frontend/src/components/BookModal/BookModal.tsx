@@ -44,7 +44,9 @@ export function BookModal({ event, busy = false, error, onConfirm, onClose }: Pr
         <div className="mt-6 flex items-center justify-between">
           <div>
             <p className="text-sm font-medium text-slate-700">Tickets</p>
-            <p className="text-xs text-slate-500">{formatPrice(event.price)} each · {event.seatsAvailable} left</p>
+            <p className="text-xs text-slate-500">
+              {formatPrice(event.price)} each · {event.seatsAvailable} left
+            </p>
           </div>
           <TicketPicker value={count} max={event.seatsAvailable} onChange={setTickets} />
         </div>
@@ -70,7 +72,12 @@ export function BookModal({ event, busy = false, error, onConfirm, onClose }: Pr
           <button type="button" className="btn-ghost flex-1" onClick={onClose}>
             Cancel
           </button>
-          <button type="button" className="btn-primary flex-1" disabled={busy || soldOut} onClick={() => onConfirm(count)}>
+          <button
+            type="button"
+            className="btn-primary flex-1"
+            disabled={busy || soldOut}
+            onClick={() => onConfirm(count)}
+          >
             {busy ? 'Booking…' : 'Confirm booking'}
           </button>
         </div>

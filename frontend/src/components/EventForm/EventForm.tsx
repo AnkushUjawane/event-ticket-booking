@@ -32,12 +32,25 @@ export function EventForm({ event, busy, error, onSubmit, onCancel }: Props) {
     if (Object.keys(found).length === 0) onSubmit(values);
   };
 
-  const field = (key: keyof EventFormValues, label: string, type = 'text', extra: Record<string, string | number> = {}) => (
+  const field = (
+    key: keyof EventFormValues,
+    label: string,
+    type = 'text',
+    extra: Record<string, string | number> = {},
+  ) => (
     <div>
       <label htmlFor={`event-${key}`} className="mb-1.5 block text-sm font-medium text-slate-700">
         {label}
       </label>
-      <input id={`event-${key}`} type={type} value={values[key]} onChange={change(key)} aria-invalid={Boolean(errors[key])} className="input" {...extra} />
+      <input
+        id={`event-${key}`}
+        type={type}
+        value={values[key]}
+        onChange={change(key)}
+        aria-invalid={Boolean(errors[key])}
+        className="input"
+        {...extra}
+      />
       {errors[key] && <p className="mt-1 text-xs text-rose-600">{errors[key]}</p>}
     </div>
   );
@@ -53,7 +66,12 @@ export function EventForm({ event, busy, error, onSubmit, onCancel }: Props) {
           <label htmlFor="event-category" className="mb-1.5 block text-sm font-medium text-slate-700">
             Category
           </label>
-          <select id="event-category" value={values.category} onChange={change('category')} className="input capitalize">
+          <select
+            id="event-category"
+            value={values.category}
+            onChange={change('category')}
+            className="input capitalize"
+          >
             {EVENT_CATEGORIES.map((category) => (
               <option key={category} value={category}>
                 {category}

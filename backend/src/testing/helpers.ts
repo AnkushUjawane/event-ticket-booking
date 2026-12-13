@@ -12,7 +12,9 @@ export const makeUser = async (role: 'USER' | 'ADMIN' = 'USER') => {
   counter += 1;
   const email = `user${counter}@example.com`;
   const password = 'Password123';
-  await request(app).post('/api/auth/register').send({ name: `User ${counter}`, email, password });
+  await request(app)
+    .post('/api/auth/register')
+    .send({ name: `User ${counter}`, email, password });
   if (role === 'ADMIN') {
     await prisma.user.update({ where: { email }, data: { role: 'ADMIN' } });
   }

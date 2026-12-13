@@ -72,7 +72,10 @@ describe('errors', () => {
 
   it('turns a network failure into a friendly ApiError', async () => {
     fetchMock.mockRejectedValueOnce(new TypeError('Failed to fetch'));
-    await expect(api.events()).rejects.toMatchObject({ status: 0, message: expect.stringMatching(/cannot reach the server/i) });
+    await expect(api.events()).rejects.toMatchObject({
+      status: 0,
+      message: expect.stringMatching(/cannot reach the server/i),
+    });
   });
 
   it('shows only ApiError messages to users', () => {

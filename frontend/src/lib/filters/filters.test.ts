@@ -20,7 +20,10 @@ describe('toSearchParams', () => {
   });
 
   it('trims text values', () => {
-    expect(toSearchParams({ ...emptyFilters, name: '  jazz ', venue: ' blue hall' })).toEqual({ name: 'jazz', venue: 'blue hall' });
+    expect(toSearchParams({ ...emptyFilters, name: '  jazz ', venue: ' blue hall' })).toEqual({
+      name: 'jazz',
+      venue: 'blue hall',
+    });
   });
 
   it('passes category and price range through', () => {

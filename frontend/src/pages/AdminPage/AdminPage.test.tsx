@@ -77,7 +77,10 @@ describe('creating events', () => {
       user: admin,
       routes: {
         'GET /api/events': { body: [] },
-        'POST /api/events': { status: 409, body: { error: 'Event code already exists. Please choose a unique event code.' } },
+        'POST /api/events': {
+          status: 409,
+          body: { error: 'Event code already exists. Please choose a unique event code.' },
+        },
       },
     });
     await openForm();
@@ -145,7 +148,10 @@ describe('deleting events', () => {
   it('reports that an event with bookings cannot be deleted', async () => {
     renderApp('/admin', {
       user: admin,
-      routes: { ...list, 'DELETE /api/events/event-1': { status: 409, body: { error: 'Event has bookings and cannot be deleted' } } },
+      routes: {
+        ...list,
+        'DELETE /api/events/event-1': { status: 409, body: { error: 'Event has bookings and cannot be deleted' } },
+      },
     });
     await userEvent.click(await screen.findByRole('button', { name: 'Delete Rock Night' }));
     await userEvent.click(await screen.findByRole('button', { name: 'Delete event' }));

@@ -19,10 +19,12 @@ export function EventsPage() {
   const [selected, setSelected] = useState<EventItem | null>(null);
   const [booking, setBooking] = useState({ busy: false, error: '' });
 
-  const { data: events, loading, error, reload } = useLoader(
-    () => (hasActiveFilters(applied) ? api.search(toSearchParams(applied)) : api.events()),
-    [applied],
-  );
+  const {
+    data: events,
+    loading,
+    error,
+    reload,
+  } = useLoader(() => (hasActiveFilters(applied) ? api.search(toSearchParams(applied)) : api.events()), [applied]);
 
   const submitSearch = (e: FormEvent) => {
     e.preventDefault();
@@ -88,7 +90,11 @@ export function EventsPage() {
     <>
       <HeroBanner />
       <main className="mx-auto max-w-6xl px-4 py-8">
-        <form onSubmit={submitSearch} aria-label="Search events" className="-mt-16 rounded-2xl border border-slate-200 bg-white p-5 shadow-lg">
+        <form
+          onSubmit={submitSearch}
+          aria-label="Search events"
+          className="-mt-16 rounded-2xl border border-slate-200 bg-white p-5 shadow-lg"
+        >
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {textField('name', 'Name')}
             {textField('venue', 'Venue')}
@@ -127,7 +133,11 @@ export function EventsPage() {
 
         <div className="mb-5 mt-10 flex items-end justify-between">
           <h2 className="text-2xl font-extrabold text-slate-900">Upcoming events</h2>
-          {events && <p className="text-sm text-slate-500">{events.length} {events.length === 1 ? 'event' : 'events'}</p>}
+          {events && (
+            <p className="text-sm text-slate-500">
+              {events.length} {events.length === 1 ? 'event' : 'events'}
+            </p>
+          )}
         </div>
 
         {error && <ErrorBanner message={error} className="mb-6" onRetry={() => void reload()} />}
@@ -142,8 +152,12 @@ export function EventsPage() {
 
         {events && events.length === 0 && !error && (
           <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center">
-            <p className="text-lg font-semibold text-slate-700">{filtering ? 'No events match your filters' : 'No upcoming events yet'}</p>
-            <p className="mt-1 text-sm text-slate-500">{filtering ? 'Try widening your search.' : 'Check back soon.'}</p>
+            <p className="text-lg font-semibold text-slate-700">
+              {filtering ? 'No events match your filters' : 'No upcoming events yet'}
+            </p>
+            <p className="mt-1 text-sm text-slate-500">
+              {filtering ? 'Try widening your search.' : 'Check back soon.'}
+            </p>
           </div>
         )}
 
@@ -157,7 +171,13 @@ export function EventsPage() {
       </main>
 
       {selected && (
-        <BookModal event={selected} busy={booking.busy} error={booking.error} onConfirm={confirmBooking} onClose={closeBooking} />
+        <BookModal
+          event={selected}
+          busy={booking.busy}
+          error={booking.error}
+          onConfirm={confirmBooking}
+          onClose={closeBooking}
+        />
       )}
     </>
   );

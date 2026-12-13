@@ -12,7 +12,9 @@ function Probe() {
   return (
     <div>
       <p>{user ? `Signed in as ${user.name}` : 'Guest'}</p>
-      <button onClick={() => login('asha@example.com', 'Password123').catch((e: Error) => setError(e.message))}>do login</button>
+      <button onClick={() => login('asha@example.com', 'Password123').catch((e: Error) => setError(e.message))}>
+        do login
+      </button>
       <button onClick={() => register('Asha Patil', 'asha@example.com', 'Password123')}>do register</button>
       <button onClick={logout}>do logout</button>
       {error && <p role="alert">{error}</p>}
@@ -60,7 +62,9 @@ describe('AuthProvider', () => {
     await userEvent.click(screen.getByRole('button', { name: 'do login' }));
     expect(await screen.findByText('Signed in as Asha Patil')).toBeInTheDocument();
     expect(tokenStore.get()).toBe('jwt');
-    expect(requestsTo(fetchMock, 'POST /api/auth/login')).toEqual([{ email: 'asha@example.com', password: 'Password123' }]);
+    expect(requestsTo(fetchMock, 'POST /api/auth/login')).toEqual([
+      { email: 'asha@example.com', password: 'Password123' },
+    ]);
   });
 
   it('rejects a failed login with the server message and stays a guest', async () => {

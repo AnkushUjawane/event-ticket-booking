@@ -17,7 +17,9 @@ export function Navbar({ user, onLogout }: Props) {
       <nav className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-3">
         <Link to="/" className="flex items-center gap-2 text-xl font-extrabold tracking-tight text-slate-900">
           <span aria-hidden="true">🎟️</span>
-          <span className="bg-gradient-to-r from-indigo-600 to-fuchsia-600 bg-clip-text text-transparent">Eventify</span>
+          <span className="bg-gradient-to-r from-indigo-600 to-fuchsia-600 bg-clip-text text-transparent">
+            Eventify
+          </span>
         </Link>
 
         <div className="flex flex-wrap items-center gap-1">

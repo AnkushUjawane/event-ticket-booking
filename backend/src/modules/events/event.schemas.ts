@@ -3,7 +3,11 @@ import { z } from 'zod';
 const startsAtField = z.coerce.date({ message: 'A valid date and time is required' });
 
 const eventFields = {
-  code: z.string({ message: 'Event code is required' }).trim().min(1, 'Event code is required').max(40, 'Event code is too long'),
+  code: z
+    .string({ message: 'Event code is required' })
+    .trim()
+    .min(1, 'Event code is required')
+    .max(40, 'Event code is too long'),
   name: z.string({ message: 'Name is required' }).trim().min(1, 'Name is required'),
   venue: z.string({ message: 'Venue is required' }).trim().min(1, 'Venue is required'),
   category: z.string({ message: 'Category is required' }).trim().toLowerCase().min(1, 'Category is required'),
@@ -33,8 +37,14 @@ export const searchSchema = z
     category: z.string().trim().optional(),
     from: z.coerce.date({ message: 'from must be a valid date' }).optional(),
     to: z.coerce.date({ message: 'to must be a valid date' }).optional(),
-    minPrice: z.coerce.number({ message: 'minPrice must be a number' }).min(0, 'minPrice cannot be negative').optional(),
-    maxPrice: z.coerce.number({ message: 'maxPrice must be a number' }).min(0, 'maxPrice cannot be negative').optional(),
+    minPrice: z.coerce
+      .number({ message: 'minPrice must be a number' })
+      .min(0, 'minPrice cannot be negative')
+      .optional(),
+    maxPrice: z.coerce
+      .number({ message: 'maxPrice must be a number' })
+      .min(0, 'maxPrice cannot be negative')
+      .optional(),
   })
   .refine((query) => !query.from || !query.to || query.from <= query.to, 'from must not be after to')
   .refine(

@@ -45,7 +45,12 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             className={`pointer-events-auto flex items-start justify-between gap-3 rounded-xl border px-4 py-3 text-sm shadow-lg ${styles[toast.kind]}`}
           >
             <span>{toast.message}</span>
-            <button type="button" aria-label="Dismiss" className="text-lg leading-none opacity-60 hover:opacity-100" onClick={() => dismiss(toast.id)}>
+            <button
+              type="button"
+              aria-label="Dismiss"
+              className="text-lg leading-none opacity-60 hover:opacity-100"
+              onClick={() => dismiss(toast.id)}
+            >
               ×
             </button>
           </div>

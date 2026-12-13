@@ -40,7 +40,10 @@ describe('registerSchema', () => {
 
 describe('loginSchema', () => {
   it('lower-cases the email', () => {
-    expect(loginSchema.parse({ email: 'ASHA@Example.com', password: 'x' })).toEqual({ email: 'asha@example.com', password: 'x' });
+    expect(loginSchema.parse({ email: 'ASHA@Example.com', password: 'x' })).toEqual({
+      email: 'asha@example.com',
+      password: 'x',
+    });
   });
 
   it.each([

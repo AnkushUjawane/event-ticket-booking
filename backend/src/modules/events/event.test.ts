@@ -51,14 +51,20 @@ describe('POST /api/events', () => {
 
   it('rejects a duplicate event code with a clear 409 error', async () => {
     await createEvent(admin.token);
-    const res = await request(app).post('/api/events').set(auth(admin.token)).send(eventPayload({ name: 'Another show' }));
+    const res = await request(app)
+      .post('/api/events')
+      .set(auth(admin.token))
+      .send(eventPayload({ name: 'Another show' }));
     expect(res.status).toBe(409);
     expect(res.body.error).toMatch(/event code/i);
     expect(await prisma.event.count()).toBe(1);
   });
 
   it('normalises the category to lower case', async () => {
-    const res = await request(app).post('/api/events').set(auth(admin.token)).send(eventPayload({ category: 'Concert' }));
+    const res = await request(app)
+      .post('/api/events')
+      .set(auth(admin.token))
+      .send(eventPayload({ category: 'Concert' }));
     expect(res.body.category).toBe('concert');
   });
 
@@ -113,9 +119,30 @@ describe('GET /api/events', () => {
 
 describe('GET /api/events/search', () => {
   beforeEach(async () => {
-    await createEvent(admin.token, { code: 'C1', name: 'Jazz Evening', venue: 'Blue Hall', category: 'concert', price: 30, startsAt: futureDate(3) });
-    await createEvent(admin.token, { code: 'C2', name: 'Tech Summit', venue: 'Expo Center', category: 'conference', price: 200, startsAt: futureDate(20) });
-    await createEvent(admin.token, { code: 'C3', name: 'Cup Final', venue: 'Blue Stadium', category: 'sports', price: 80, startsAt: futureDate(10) });
+    await createEvent(admin.token, {
+      code: 'C1',
+      name: 'Jazz Evening',
+      venue: 'Blue Hall',
+      category: 'concert',
+      price: 30,
+      startsAt: futureDate(3),
+    });
+    await createEvent(admin.token, {
+      code: 'C2',
+      name: 'Tech Summit',
+      venue: 'Expo Center',
+      category: 'conference',
+      price: 200,
+      startsAt: futureDate(20),
+    });
+    await createEvent(admin.token, {
+      code: 'C3',
+      name: 'Cup Final',
+      venue: 'Blue Stadium',
+      category: 'sports',
+      price: 80,
+      startsAt: futureDate(10),
+    });
     await prisma.event.create({
       data: {
         code: 'OLD',
@@ -217,7 +244,10 @@ describe('PUT /api/events/:id', () => {
 
   it('allows an update that keeps the same code', async () => {
     const event = await createEvent(admin.token, { code: 'SAME' });
-    const res = await request(app).put(`/api/events/${event.id}`).set(auth(admin.token)).send({ code: 'SAME', name: 'Edited' });
+    const res = await request(app)
+      .put(`/api/events/${event.id}`)
+      .set(auth(admin.token))
+      .send({ code: 'SAME', name: 'Edited' });
     expect(res.status).toBe(200);
   });
 

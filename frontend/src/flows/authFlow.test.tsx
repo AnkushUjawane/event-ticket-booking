@@ -50,7 +50,9 @@ describe('login page', () => {
     });
     await fillAndSubmit();
     expect(await screen.findByRole('heading', { name: 'Upcoming events' })).toBeInTheDocument();
-    expect(requestsTo(fetchMock, 'POST /api/auth/login')).toEqual([{ email: 'asha@example.com', password: 'Password123' }]);
+    expect(requestsTo(fetchMock, 'POST /api/auth/login')).toEqual([
+      { email: 'asha@example.com', password: 'Password123' },
+    ]);
     expect(tokenStore.get()).toBe('jwt');
     expect(screen.getByText('Asha Patil')).toBeInTheDocument();
   });

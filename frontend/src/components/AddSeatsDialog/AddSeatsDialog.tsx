@@ -30,7 +30,10 @@ export function AddSeatsDialog({ event, busy, error, onSubmit, onClose }: Props)
   const message = validation || error;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/60 p-4 backdrop-blur-sm sm:items-center" onClick={onClose}>
+    <div
+      className="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/60 p-4 backdrop-blur-sm sm:items-center"
+      onClick={onClose}
+    >
       <form
         noValidate
         role="dialog"
@@ -48,7 +51,15 @@ export function AddSeatsDialog({ event, busy, error, onSubmit, onClose }: Props)
         <label htmlFor="seats-to-add" className="mb-1.5 mt-5 block text-sm font-medium text-slate-700">
           Seats to add
         </label>
-        <input id="seats-to-add" type="number" min={1} step={1} value={value} onChange={(e) => setValue(e.target.value)} className="input" />
+        <input
+          id="seats-to-add"
+          type="number"
+          min={1}
+          step={1}
+          value={value}
+          onChange={(e) => setValue(e.target.value)}
+          className="input"
+        />
 
         {message && (
           <p role="alert" className="mt-3 rounded-lg bg-rose-50 px-3 py-2 text-sm text-rose-700">

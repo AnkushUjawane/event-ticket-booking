@@ -13,9 +13,13 @@ export function AuthPage({ mode, onSubmit, busy, error }: Props) {
   return (
     <main className="mx-auto grid min-h-[calc(100vh-65px)] max-w-5xl items-center gap-8 px-4 py-10 lg:grid-cols-2">
       <section className="hidden rounded-3xl bg-gradient-to-br from-indigo-600 to-fuchsia-600 p-10 text-white shadow-xl lg:block">
-        <p className="text-5xl" aria-hidden="true">🎶</p>
+        <p className="text-5xl" aria-hidden="true">
+          🎶
+        </p>
         <h2 className="mt-6 text-3xl font-extrabold leading-tight">Your seat is waiting.</h2>
-        <p className="mt-3 text-indigo-100">Book tickets, manage your bookings and never miss the live moments you love.</p>
+        <p className="mt-3 text-indigo-100">
+          Book tickets, manage your bookings and never miss the live moments you love.
+        </p>
       </section>
 
       <section className="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">

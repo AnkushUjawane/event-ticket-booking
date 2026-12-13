@@ -44,7 +44,9 @@ describe('Event', () => {
 
   it('enforces a unique event code', async () => {
     await prisma.event.create({ data: eventData });
-    await expect(prisma.event.create({ data: { ...eventData, name: 'Other' } })).rejects.toMatchObject({ code: 'P2002' });
+    await expect(prisma.event.create({ data: { ...eventData, name: 'Other' } })).rejects.toMatchObject({
+      code: 'P2002',
+    });
   });
 
   it('rejects negative seats at the database level', async () => {

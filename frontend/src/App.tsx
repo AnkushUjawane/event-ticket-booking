@@ -45,8 +45,22 @@ function Shell() {
         <Route path="/" element={<HomePage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
-        <Route path="/bookings" element={<RequireAuth><BookingsPage /></RequireAuth>} />
-        <Route path="/admin" element={<RequireAdmin><AdminPage /></RequireAdmin>} />
+        <Route
+          path="/bookings"
+          element={
+            <RequireAuth>
+              <BookingsPage />
+            </RequireAuth>
+          }
+        />
+        <Route
+          path="/admin"
+          element={
+            <RequireAdmin>
+              <AdminPage />
+            </RequireAdmin>
+          }
+        />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </div>

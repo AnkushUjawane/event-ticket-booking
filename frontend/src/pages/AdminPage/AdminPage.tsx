@@ -137,7 +137,12 @@ export function AdminPage() {
                   <td className="px-4 py-3 text-slate-800">{event.seatsAvailable}</td>
                   <td className="px-4 py-3">
                     <div className="flex justify-end gap-1">
-                      <button type="button" aria-label={`Edit ${event.name}`} className={`${actionButton} text-indigo-700 hover:bg-indigo-50`} onClick={() => openForm(event)}>
+                      <button
+                        type="button"
+                        aria-label={`Edit ${event.name}`}
+                        className={`${actionButton} text-indigo-700 hover:bg-indigo-50`}
+                        onClick={() => openForm(event)}
+                      >
                         Edit
                       </button>
                       <button
@@ -151,7 +156,12 @@ export function AdminPage() {
                       >
                         + Seats
                       </button>
-                      <button type="button" aria-label={`Delete ${event.name}`} className={`${actionButton} text-rose-700 hover:bg-rose-50`} onClick={() => setDeleteTarget(event)}>
+                      <button
+                        type="button"
+                        aria-label={`Delete ${event.name}`}
+                        className={`${actionButton} text-rose-700 hover:bg-rose-50`}
+                        onClick={() => setDeleteTarget(event)}
+                      >
                         Delete
                       </button>
                     </div>
@@ -164,7 +174,13 @@ export function AdminPage() {
       )}
 
       {seatsTarget && (
-        <AddSeatsDialog event={seatsTarget} busy={seatsState.busy} error={seatsState.error} onSubmit={addSeats} onClose={() => setSeatsTarget(null)} />
+        <AddSeatsDialog
+          event={seatsTarget}
+          busy={seatsState.busy}
+          error={seatsState.error}
+          onSubmit={addSeats}
+          onClose={() => setSeatsTarget(null)}
+        />
       )}
 
       {deleteTarget && (

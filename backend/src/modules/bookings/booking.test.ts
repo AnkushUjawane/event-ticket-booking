@@ -17,13 +17,19 @@ beforeEach(async () => {
 afterAll(() => prisma.$disconnect());
 
 const book = (token: string, eventId: string, body: unknown) =>
-  request(app).post(`/api/events/${eventId}/book`).set(auth(token)).send(body as object);
+  request(app)
+    .post(`/api/events/${eventId}/book`)
+    .set(auth(token))
+    .send(body as object);
 
 const cancel = (token: string, bookingId: string) =>
   request(app).post(`/api/bookings/${bookingId}/cancel`).set(auth(token));
 
 const addSeats = (token: string, eventId: string, body: unknown) =>
-  request(app).post(`/api/events/${eventId}/add-seats`).set(auth(token)).send(body as object);
+  request(app)
+    .post(`/api/events/${eventId}/add-seats`)
+    .set(auth(token))
+    .send(body as object);
 
 const seatsOf = async (eventId: string) =>
   (await prisma.event.findUniqueOrThrow({ where: { id: eventId } })).seatsAvailable;

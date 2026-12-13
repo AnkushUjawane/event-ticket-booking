@@ -11,11 +11,23 @@ interface Props {
   onCancel: () => void;
 }
 
-export function ConfirmDialog({ title, message, confirmLabel, cancelLabel, busy = false, danger = true, onConfirm, onCancel }: Props) {
+export function ConfirmDialog({
+  title,
+  message,
+  confirmLabel,
+  cancelLabel,
+  busy = false,
+  danger = true,
+  onConfirm,
+  onCancel,
+}: Props) {
   useEscape(onCancel);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/60 p-4 backdrop-blur-sm sm:items-center" onClick={onCancel}>
+    <div
+      className="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/60 p-4 backdrop-blur-sm sm:items-center"
+      onClick={onCancel}
+    >
       <div
         role="dialog"
         aria-modal="true"
@@ -31,7 +43,12 @@ export function ConfirmDialog({ title, message, confirmLabel, cancelLabel, busy 
           <button type="button" className="btn-ghost flex-1" onClick={onCancel}>
             {cancelLabel}
           </button>
-          <button type="button" className={`${danger ? 'btn-danger' : 'btn-primary'} flex-1`} disabled={busy} onClick={onConfirm}>
+          <button
+            type="button"
+            className={`${danger ? 'btn-danger' : 'btn-primary'} flex-1`}
+            disabled={busy}
+            onClick={onConfirm}
+          >
             {busy ? 'Working…' : confirmLabel}
           </button>
         </div>

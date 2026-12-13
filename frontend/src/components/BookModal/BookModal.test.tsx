@@ -6,7 +6,14 @@ import { BookModal } from './BookModal';
 const setup = (props: Partial<React.ComponentProps<typeof BookModal>> = {}) => {
   const onConfirm = vi.fn();
   const onClose = vi.fn();
-  render(<BookModal event={makeEvent({ price: 100, seatsAvailable: 3 })} onConfirm={onConfirm} onClose={onClose} {...props} />);
+  render(
+    <BookModal
+      event={makeEvent({ price: 100, seatsAvailable: 3 })}
+      onConfirm={onConfirm}
+      onClose={onClose}
+      {...props}
+    />,
+  );
   return { onConfirm, onClose };
 };
 
