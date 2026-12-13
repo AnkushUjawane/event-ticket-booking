@@ -8,7 +8,11 @@
   </a>
 </p>
 
-<p>A full-stack event ticketing app: browse events, search, book tickets and cancel, with an admin area to manage events and seats.</p>
+<p><strong>A full-stack event ticketing app: browse events, search, book tickets and cancel, with an admin area to manage events and seats.</strong></p>
+
+<p>
+  <a href="https://tdd-event-ticket-booking-6vb6.vercel.app/"><strong>Open the live app</strong></a>
+</p>
 
 </div>
 
@@ -25,26 +29,18 @@
 <h2>Live demo</h2>
 
 <ul>
-  <li><strong>App:</strong> TODO: Vercel URL</li>
-  <li><strong>API health check:</strong> TODO: Render URL/api/health</li>
+  <li><strong>App:</strong> <a href="https://tdd-event-ticket-booking-6vb6.vercel.app/">https://tdd-event-ticket-booking-6vb6.vercel.app/</a></li>
+  <li><strong>API health check (through the same address):</strong> <a href="https://tdd-event-ticket-booking-6vb6.vercel.app/api/health">/api/health</a></li>
 </ul>
+
+<p>
+  Register a new account to try the user features. Admin access is provided to reviewers separately, because publishing an admin password would let anyone change the demo data.
+</p>
 
 <p>
   The API runs on a free tier that sleeps when idle. If the site shows errors on the first load, open the health check link,
   wait for <code>{"status":"ok"}</code> (about a minute) and reload.
 </p>
-
-<p>TODO: decide on demo accounts, then fill in or delete this table. Do not publish a password you use anywhere else.</p>
-
-<table>
-  <thead>
-    <tr><th>Role</th><th>Email</th><th>Password</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>User</td><td>TODO</td><td>TODO</td></tr>
-    <tr><td>Admin</td><td>TODO</td><td>TODO</td></tr>
-  </tbody>
-</table>
 
 <h2>Screenshots</h2>
 
@@ -90,6 +86,259 @@
   <li>Responsive layout, accessible dialogs and toast feedback.</li>
 </ul>
 
+<h2>Architecture</h2>
+
+<h3>System overview</h3>
+
+<p>
+  The browser only ever talks to one origin. Vercel serves the static React build and forwards every <code>/api/*</code> request to the Express API on Render,
+  which reads and writes a PostgreSQL database on Neon. Because of that, the frontend needs no API address and no CORS configuration.
+</p>
+
+<pre>
+┌──────────────┐     HTTPS      ┌─────────────────────────┐   rewrite /api/*   ┌──────────────────────┐   SQL (TLS)   ┌───────────────┐
+│   Browser    │ ─────────────▶ │   Vercel                │ ─────────────────▶ │   Render             │ ────────────▶ │   Neon        │
+│  React SPA   │ ◀───────────── │   static React build    │ ◀───────────────── │   Express + Prisma   │ ◀──────────── │  PostgreSQL   │
+│  JWT in      │                │   SPA fallback to       │                    │   JWT auth, rules,   │               │  constraints, │
+│  localStorage│                │   index.html            │                    │   transactions       │               │  transactions │
+└──────────────┘                └─────────────────────────┘                    └──────────────────────┘               └───────────────┘
+</pre>
+
+<h3>Backend layers</h3>
+
+<p>
+  A request passes through the same layers in every feature module. Each layer has one job, and a change to the API contract,
+  a business rule or the response shape touches exactly one file.
+</p>
+
+<pre>
+HTTP request
+   │
+   ▼
+ corsMiddleware ──▶ express.json ──▶ authenticate (JWT) ──▶ requireAdmin (admin routes only)
+   │
+   ▼
+ routes        parse the request with a Zod schema, call a service, send the response
+   │
+   ▼
+ schemas       validation rules and the input types derived from them
+   │
+   ▼
+ services      business rules and transactions; the only layer that talks to Prisma
+   │
+   ▼
+ serializers   shape rows for the API (Decimal to number, derived canCancel flag)
+   │
+   ▼
+ Prisma ──▶ PostgreSQL        errors of any layer ──▶ shared error handler ──▶ consistent JSON
+</pre>
+
+<table>
+  <thead>
+    <tr><th>Module</th><th>Responsibility</th><th>Files</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>modules/auth</code></td>
+      <td>Registration, login, current user, JWT verification, admin guard</td>
+      <td><code>auth.routes</code>, <code>auth.schemas</code>, <code>auth.service</code>, <code>auth.middleware</code></td>
+    </tr>
+    <tr>
+      <td><code>modules/events</code></td>
+      <td>Event CRUD, search, add seats</td>
+      <td><code>event.routes</code>, <code>event.schemas</code>, <code>event.service</code>, <code>event.serializer</code></td>
+    </tr>
+    <tr>
+      <td><code>modules/bookings</code></td>
+      <td>Booking, cancellation, a user's bookings</td>
+      <td><code>booking.routes</code>, <code>booking.schemas</code>, <code>booking.service</code></td>
+    </tr>
+    <tr>
+      <td><code>shared</code></td>
+      <td>HTTP error types, error handler, async wrapper, CORS, seed credential rules</td>
+      <td><code>errors</code>, <code>errorHandler</code>, <code>asyncHandler</code>, <code>cors</code>, <code>seedCredentials</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>How a booking works</h3>
+
+<p>
+  Booking is the one place where two users can compete for the same row. The seat claim is a single conditional <code>UPDATE</code>, so the check
+  and the decrement cannot be separated by another request.
+</p>
+
+<pre>
+POST /api/events/:id/book  { "tickets": 2 }
+   │
+   ├─ authenticate ............ verify the JWT, attach user id and role
+   ├─ bookSchema .............. tickets must be a whole number of at least 1   (else 400)
+   │
+   └─ transaction ──────────────────────────────────────────────────────────────────────
+        1. load the event ............ not found (404), already started (409)
+        2. UPDATE Event SET seatsAvailable = seatsAvailable - n
+           WHERE id = ? AND seatsAvailable >= n
+              ├─ 0 rows changed ...... sold out or too few seats (409), nothing is written
+              └─ 1 row changed ....... the row is now locked until commit
+        3. re-read the price ......... taken under the lock, so it is the price at booking time
+        4. INSERT Booking ............ user, event, tickets, total = price x tickets, status CONFIRMED
+   ──────────────────────────────────────────────────────────────────────────────────────
+   │
+   └─ 201 with the booking, its event and a canCancel flag
+</pre>
+
+<p>
+  Cancellation follows the same idea. The status flips with <code>UPDATE ... WHERE status = 'CONFIRMED'</code> in the same transaction that returns the seats,
+  so two simultaneous cancels return the tickets only once.
+</p>
+
+<h3>Data model</h3>
+
+<pre>
+┌──────────────────────┐          ┌──────────────────────────┐          ┌──────────────────────────────┐
+│ User                 │ 1      * │ Booking                  │ *      1 │ Event                        │
+├──────────────────────┤──────────├──────────────────────────┤──────────├──────────────────────────────┤
+│ id (uuid)            │          │ id (uuid)                │          │ id (uuid)                    │
+│ name                 │          │ userId  ──▶ User         │          │ code        UNIQUE           │
+│ email      UNIQUE    │          │ eventId ──▶ Event        │          │ name, venue, category        │
+│ passwordHash         │          │ tickets      CHECK &gt;= 1   │          │ startsAt                     │
+│ role  USER | ADMIN   │          │ totalPrice   Decimal     │          │ price        Decimal, CHECK  │
+│ createdAt            │          │ status CONFIRMED|CANCELLED│         │ seatsAvailable  CHECK &gt;= 0   │
+└──────────────────────┘          │ bookedAt, cancelledAt    │          │ createdAt                    │
+                                  └──────────────────────────┘          └──────────────────────────────┘
+</pre>
+
+<p>
+  Foreign keys use <code>ON DELETE RESTRICT</code>, so an event or user with bookings cannot be deleted by accident.
+  Money columns are <code>NUMERIC</code>, never floats. The CHECK constraints sit behind the application rules as a second line of defence.
+</p>
+
+<h3>Frontend structure</h3>
+
+<pre>
+App
+ └─ AuthProvider ............ session: restore from stored token, login, register, logout, auto-logout on 401
+     └─ ToastProvider ....... success and error messages
+         └─ Shell
+             ├─ Navbar ...... links depend on the user's role
+             └─ Routes
+                 ├─ /            LandingPage (guests)  |  EventsPage (signed in)
+                 │                 ├─ search form  ──▶ api.search / api.events
+                 │                 ├─ EventCard ...... Book button disabled when sold out or started
+                 │                 └─ BookModal ...... TicketPicker, live total, server errors
+                 ├─ /login, /register          AuthPage ──▶ AuthForm
+                 ├─ /bookings   (RequireAuth)  BookingsPage ──▶ ConfirmDialog before cancelling
+                 └─ /admin      (RequireAdmin) AdminPage ──▶ EventForm, AddSeatsDialog, ConfirmDialog
+</pre>
+
+<table>
+  <thead>
+    <tr><th>Concern</th><th>Where it lives</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>All network calls, token handling, error mapping</td><td><code>src/api</code>, a single fetch wrapper that attaches the JWT and throws a typed <code>ApiError</code></td></tr>
+    <tr><td>Session state and route guards</td><td><code>src/auth</code> and <code>components/RouteGuards</code></td></tr>
+    <tr><td>Loading, error and reload for page data</td><td><code>hooks/useLoader</code>, which ignores responses that a newer request has replaced</td></tr>
+    <tr><td>Rules that decide what the user sees</td><td>pure functions in <code>lib/</code> (event status, ticket clamping, filters, form validation), each with its own tests</td></tr>
+    <tr><td>Shared interface pieces</td><td><code>ErrorBanner</code>, <code>ConfirmDialog</code>, <code>Toast</code>, <code>PageSpinner</code></td></tr>
+  </tbody>
+</table>
+
+<p>
+  The interface is a convenience and not a security boundary: the disabled Book button and capped stepper mirror the rules, but the API enforces every one of them again
+  and the interface shows the API's own message when it refuses something.
+</p>
+
+<h3>Security</h3>
+
+<ul>
+  <li>Passwords are hashed with bcrypt; the hash is never returned.</li>
+  <li>Tokens carry the user id and role, expire after one day and are verified on every protected route. A forged, malformed or expired token gets a 401.</li>
+  <li>Registration ignores any role in the request, so nobody can promote themselves to admin. Admins come from the seed or a database update.</li>
+  <li>Login gives the same error for an unknown email and a wrong password, so accounts cannot be enumerated.</li>
+  <li>Admin-only routes are guarded by middleware and return 403 for normal users. Only the owner of a booking can cancel it.</li>
+  <li>Every request body and query string is validated with Zod before it reaches a service.</li>
+  <li>Unexpected errors return a generic 500 and are logged on the server, so internals never reach the client.</li>
+  <li>CORS is off unless <code>CORS_ORIGIN</code> lists origins, and the production seed refuses weak or missing admin credentials.</li>
+</ul>
+
+<h3>Test strategy</h3>
+
+<pre>
+            ┌──────────────────────┐
+            │  End to end          │   Playwright: real browser, real API, real database
+            │  (15 scenarios)      │   registration, booking, cancelling, a two-browser race, the admin workflow
+            ├──────────────────────┤
+            │  Integration         │   Jest + Supertest against PostgreSQL: every endpoint, business rule,
+            │                      │   concurrency case, plus Vitest page flows with only fetch replaced
+            ├──────────────────────┤
+            │  Unit                │   Zod schemas, pure logic, hooks and components, no database or network
+            └──────────────────────┘
+</pre>
+
+<p>
+  The risky code, the transactions and constraints, is only trusted when it runs against a real PostgreSQL, so the API tests and the end-to-end suite never mock the database.
+  UI tests replace only the network edge, so the real API client, auth provider, router and pages all run together.
+</p>
+
+<h3>Delivery pipeline</h3>
+
+<pre>
+ git push ──▶ GitHub Actions ──────────────────────────────────────────────────────────────┐
+                │  quality ....... lint, format, type checks, production builds           │
+                │  backend ....... migrations + Jest on a PostgreSQL service container    │
+                │  frontend ...... Vitest with coverage thresholds                        │
+                │  e2e ........... Playwright, only after the three jobs above pass       │
+                ▼                                                                         │
+          all checks green ──▶ Render builds and deploys the API (migrations run in build)
+ git push ───────────────────▶ Vercel builds and deploys the frontend
+</pre>
+
+<h3>Key decisions</h3>
+
+<table>
+  <thead>
+    <tr><th>Decision</th><th>Why</th><th>Alternative considered</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>One conditional <code>UPDATE</code> to claim seats</td>
+      <td>Check and decrement are atomic, so parallel requests cannot oversell</td>
+      <td>Read, compare in JavaScript, then write: two requests can both see one seat</td>
+    </tr>
+    <tr>
+      <td>Stored <code>totalPrice</code> on each booking</td>
+      <td>Later price edits never change booking history</td>
+      <td>Computing the total from the event price on every read</td>
+    </tr>
+    <tr>
+      <td>Edit form never sends seat counts</td>
+      <td>It cannot overwrite bookings made since the form loaded; seats change only through atomic add-seats</td>
+      <td>A single full-update form</td>
+    </tr>
+    <tr>
+      <td>Vercel rewrite to the API</td>
+      <td>One origin: no CORS surface, no environment-specific API address in the frontend</td>
+      <td>Calling the API cross-origin with CORS enabled</td>
+    </tr>
+    <tr>
+      <td>Prisma used directly in services</td>
+      <td>Prisma already is the data-access layer, and tests run against real PostgreSQL</td>
+      <td>A repository layer, which would add indirection with no second implementation behind it</td>
+    </tr>
+    <tr>
+      <td>Feature folders with tests beside the code</td>
+      <td>Everything for one feature is in one place</td>
+      <td>Folders by file type (<code>components/</code>, <code>services/</code>, <code>tests/</code>)</td>
+    </tr>
+    <tr>
+      <td>JWT in <code>localStorage</code></td>
+      <td>Simple, survives a refresh, no CSRF handling needed</td>
+      <td>An httpOnly cookie, which is safer against XSS but needs CSRF protection</td>
+    </tr>
+  </tbody>
+</table>
+
 <h2>Tech stack</h2>
 
 <table>
@@ -125,14 +374,9 @@ event-ticket-booking/
 ├── e2e/                  Playwright suites and the screenshot capture
 ├── scripts/              test report generators and a smoke test
 ├── docs/                 test-report/ and screenshots/
-├── prompts/              exported AI conversations
+├── prompts/              links to the AI conversations
 └── .github/              CI workflow and shared setup action
 </pre>
-
-<p>
-  Each feature lives in one place: a component or module folder holds its code, its tests and an index file.
-  Inside the backend, routes handle HTTP, services hold business rules, schema files hold validation and serializers shape responses.
-</p>
 
 <h2>Business rules and where they are enforced</h2>
 
@@ -179,40 +423,6 @@ event-ticket-booking/
   </tbody>
 </table>
 
-<h2>Design decisions</h2>
-
-<ul>
-  <li>
-    <strong>No overselling:</strong> seats are claimed with one conditional SQL update (<code>seatsAvailable &gt;= tickets</code>) inside a transaction,
-    so parallel requests cannot both take the last seat. A parallel-request test and a two-browser end-to-end test cover it.
-    A database CHECK constraint stops seats going negative even if application code had a bug.
-  </li>
-  <li>
-    <strong>Cancellation restores seats once:</strong> the booking status flips with <code>WHERE status = 'CONFIRMED'</code>,
-    so two simultaneous cancels cannot both return the tickets.
-  </li>
-  <li>
-    <strong>Price at booking time:</strong> the total is calculated from the locked event row and stored on the booking,
-    so later price edits never change history. Money uses <code>Decimal</code>, not floats.
-  </li>
-  <li>
-    <strong>Seat changes are atomic:</strong> add-seats increments in the database. The admin edit form never sends seat counts,
-    so it cannot overwrite bookings made in the meantime.
-  </li>
-  <li>
-    <strong>Auth:</strong> passwords are hashed with bcrypt, tokens carry user id and role, registration ignores any client-supplied role,
-    and login returns the same error for an unknown email and a wrong password.
-  </li>
-  <li>
-    <strong>Deployment:</strong> the Vercel site forwards <code>/api/*</code> to the Render API, so the browser talks to a single origin.
-    CORS is off unless <code>CORS_ORIGIN</code> is set.
-  </li>
-  <li>
-    <strong>Production seed:</strong> it refuses to run without an admin email and a password of at least twelve characters,
-    so the public demo password can never reach production.
-  </li>
-</ul>
-
 <h2>API reference</h2>
 
 <p>All routes except register, login and the health check need the header <code>Authorization: Bearer &lt;token&gt;</code>.</p>
@@ -237,6 +447,11 @@ event-ticket-booking/
     <tr><td><code>POST /api/bookings/:id/cancel</code></td><td>owner</td><td>403 for other users; 409 if already cancelled or started</td></tr>
   </tbody>
 </table>
+
+<p>
+  Status codes: 400 invalid input, 401 missing or invalid token, 403 wrong role or not the booking owner, 404 unknown id,
+  409 a conflict with current state (duplicate code, sold out, too many tickets, event started, already cancelled, event with bookings).
+</p>
 
 <h2>Running it locally (WSL2 Ubuntu)</h2>
 
@@ -302,25 +517,40 @@ npm run lint &amp;&amp; npm run format:check         # from the repository root
   that it creates, migrates, empties and seeds.
 </p>
 
-<h3>Latest results</h3>
+<h3>Test report</h3>
 
 <p>
-  Generated by <code>scripts/test-report.sh</code> and <code>scripts/e2e-report.sh</code>.
-  The raw output is in <a href="docs/test-report">docs/test-report</a>.
+  The committed report is the unedited output of the three suites, including the per-file coverage tables.
+  Coverage thresholds are enforced in <code>backend/jest.config.js</code> and <code>frontend/vite.config.ts</code>, so CI fails if coverage drops.
 </p>
 
 <table>
   <thead>
-    <tr><th>Suite</th><th>Result</th><th>Coverage (statements)</th></tr>
+    <tr><th>Suite</th><th>Command</th><th>Output</th></tr>
   </thead>
   <tbody>
-    <tr><td>Backend (Jest and Supertest)</td><td>TODO: tests passed, suites</td><td>TODO: %</td></tr>
-    <tr><td>Frontend (Vitest and Testing Library)</td><td>TODO: tests passed, files</td><td>TODO: %</td></tr>
-    <tr><td>End to end (Playwright)</td><td>TODO: passed</td><td>not measured</td></tr>
+    <tr>
+      <td>Backend (Jest and Supertest)</td>
+      <td><code>cd backend &amp;&amp; npm test</code></td>
+      <td><a href="docs/test-report/backend-test-output.txt">docs/test-report/backend-test-output.txt</a></td>
+    </tr>
+    <tr>
+      <td>Frontend (Vitest and Testing Library)</td>
+      <td><code>cd frontend &amp;&amp; npx vitest run --coverage</code></td>
+      <td><a href="docs/test-report/frontend-test-output.txt">docs/test-report/frontend-test-output.txt</a></td>
+    </tr>
+    <tr>
+      <td>End to end (Playwright)</td>
+      <td><code>cd e2e &amp;&amp; npm test</code></td>
+      <td><a href="docs/test-report/e2e-output.txt">docs/test-report/e2e-output.txt</a></td>
+    </tr>
   </tbody>
 </table>
 
-<p>Coverage thresholds are enforced in both packages, so CI fails if coverage drops.</p>
+<p>
+  Regenerate all of it with <code>./scripts/test-report.sh</code> and <code>./scripts/e2e-report.sh</code>.
+  The HTML coverage pages are generated locally and are not committed.
+</p>
 
 <h2>Development process</h2>
 
@@ -336,21 +566,14 @@ npm run lint &amp;&amp; npm run format:check         # from the repository root
   again with no seats left. It has a red test, then a fix.
 </p>
 
-<h2>CI and deployment</h2>
+<h2>Deployment</h2>
 
-<p>GitHub Actions (<code>.github/workflows/ci.yml</code>) runs on every push and pull request:</p>
-
-<ol>
-  <li>Lint, format check, type checks and production builds.</li>
-  <li>Backend tests against a PostgreSQL service container.</li>
-  <li>Frontend tests.</li>
-  <li>End-to-end tests, only after the first three pass.</li>
-</ol>
-
-<p>
-  Render builds and deploys the API from <code>render.yaml</code> after CI checks pass; Vercel deploys the frontend from <code>frontend/</code>.
-  Both redeploy on pushes to <code>main</code>. <code>scripts/smoke.sh &lt;url&gt;</code> checks a deployed environment.
-</p>
+<ul>
+  <li><strong>Database:</strong> Neon PostgreSQL, using the direct (not pooled) connection because booking relies on interactive transactions.</li>
+  <li><strong>API:</strong> Render, described in <code>render.yaml</code>. The build installs dependencies, generates the Prisma client, applies migrations and compiles TypeScript. Deploys wait for CI checks to pass.</li>
+  <li><strong>Frontend:</strong> Vercel, with <code>frontend/vercel.json</code> forwarding <code>/api/*</code> to Render and falling back to <code>index.html</code> so refreshing on a route works.</li>
+  <li><strong>Smoke test:</strong> <code>scripts/smoke.sh &lt;url&gt;</code> checks health, that events need a token, login and the events list.</li>
+</ul>
 
 <h2>Reproducing the screenshots</h2>
 
@@ -385,44 +608,65 @@ npx playwright test -c playwright.screenshots.config.ts
 
 <h2>My AI Usage</h2>
 
-<p>TODO: rewrite this whole section in your own words. The notes below are facts from the conversation to start from. Delete what is untrue and add what is missing.</p>
+<p>This section was drafted with Claude's help from the conversation history, which is linked from <a href="prompts/README.md">prompts/README.md</a>.</p>
 
 <h3>Tools used</h3>
 
+<p>
+  Claude (Anthropic), through the claude.ai chat, used as a pair-programming mentor.
+  The complete, unedited conversation is linked in <code>prompts/</code>.
+</p>
+
+<h3>How I used it</h3>
+
 <ul>
-  <li>Claude (Anthropic), in the claude.ai chat, as a pair-programming mentor. The full, unedited conversation is in <code>prompts/</code>.</li>
-  <li>TODO: list every other AI tool you used (Copilot, ChatGPT, Gemini, others), or state that you used none.</li>
+  <li>I asked for a strict step-by-step workflow instead of one generated project: ten phases, each split into small tasks with a failing test first, then the minimum implementation, then a refactor and a commit.</li>
+  <li>I ran every command in my own WSL terminal and pasted the output back. Failures were debugged from that real output.</li>
+  <li>Claude drafted the tests, the implementation, the Prisma schema, the CI workflow, the Render and Vercel configuration, the end-to-end suite and the screenshot script.</li>
+  <li>Claude also wrote throwaway scripts for mechanical edits, such as the folder restructure and replacing three copies of the error banner with one component.</li>
+  <li>Every commit where Claude helped carries a <code>Co-authored-by</code> trailer.</li>
 </ul>
 
-<h3>How I used them</h3>
+<h3>What I decided and directed</h3>
 
 <ul>
-  <li>Claude proposed the phase plan, the folder structure and the technology setup.</li>
-  <li>For each backend and frontend feature Claude drafted the failing tests first, then the implementation, then refactors. I ran the commands in WSL, pasted the output back and committed in small steps.</li>
-  <li>Claude drafted the Prisma schema, the CI workflow, the Render and Vercel configuration, the end-to-end suite and the screenshot script.</li>
-  <li>Claude wrote throwaway scripts for mechanical changes, such as the folder restructure and replacing the duplicated error banner with a shared component.</li>
-  <li>Every commit where an AI helped has a <code>Co-authored-by</code> trailer.</li>
-  <li>TODO: say which parts you wrote or changed yourself, with concrete examples.</li>
+  <li>I asked for the project to be built one task at a time, and for fast mode with code that has no comments.</li>
+  <li>I found the original file layout noisy and asked for one folder per component or module, with its tests next to it. The restructure followed from that.</li>
+  <li>After reading the evaluation criteria I asked for CI/CD and a clean-code pass, and the work was planned around those criteria.</li>
+  <li>I kept secrets out of the chat: database strings and passwords were entered through silent prompts and the hosting dashboards.</li>
 </ul>
 
-<h3>Where the AI was wrong, or I had to step in</h3>
+<h3>Where it went wrong and how it was caught</h3>
 
 <ul>
-  <li>A refactor script used a pattern that did not match my actual page markup, so it stopped without changing anything; I pasted the error and we corrected the approach.</li>
-  <li>A shell command used a glob that my shell rejected, and I had to quote it.</li>
-  <li>TODO: add your own examples (anything that failed, anything you disagreed with or changed).</li>
+  <li>At the start the assistant behaved as if it could run commands in my WSL environment. It cannot, because it works in its own sandbox. I stopped that, and we restarted as a guided process where I run each command.</li>
+  <li>A refactor script assumed a markup layout that my pages did not have. Its safety check stopped it before it changed any file, I pasted the error, and it was redone with a tolerant pattern that verifies all three files before writing.</li>
+  <li>A shell command used a glob that my shell rejected until it was quoted.</li>
+  <li>A plain <code>git commit -m</code> would have left out the AI co-author trailer, so commits use a message file that keeps it.</li>
+  <li>Reading the booking flow turned up a real bug: a dialog could be confirmed again after the event sold out. It got a failing test first and then the fix.</li>
 </ul>
 
 <h3>Reflection</h3>
 
 <p>
-  TODO: write four to six honest sentences. Suggested questions: What did the AI speed up? What did you have to verify or fix?
-  What would you not trust it with? What did you learn about transactions, concurrency or testing that you could not have skipped?
+  The AI saved the most time on repetitive work: test scaffolding, configuration, mechanical refactors and documentation structure.
+  Asking for a failing test first kept the process honest, because the red output showed what each step was meant to prove.
 </p>
 
-<h3>History and attribution</h3>
+<p>
+  It was not reliable on its own. It overstated what it could do, and it wrote scripts and commands against files it had not seen, so running
+  everything myself and reading the output was the only protection. I would not hand it secrets, account setup or anything I could not verify.
+</p>
 
 <p>
-  The first part of the Claude conversation also contains an exploratory build that Claude produced inside its own sandbox.
-  TODO: confirm this is true for you, then keep this line: I did not use that code or repository; everything here was created in my own WSL environment.
+  The part that needs real understanding, and not trust, is the booking transaction: one conditional update that claims seats,
+  a status flip that makes cancellation idempotent and a database constraint behind both. The parallel-request tests are what
+  show those rules hold, which is why I kept them as the main proof.
+</p>
+
+<h3>Attribution</h3>
+
+<p>
+  The conversation begins with an exploratory build that Claude produced inside its own sandbox. None of that repository is part of this one.
+  This repository was built step by step from the commands I ran in my own WSL environment, although some design decisions carried over from that first exploration.
 </p>
