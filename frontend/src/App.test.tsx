@@ -1,5 +1,5 @@
 import { screen } from '@testing-library/react';
-import { renderApp } from './testRender';
+import { renderApp } from './testing/testRender';
 
 describe('App', () => {
   it('renders the brand name', () => {
