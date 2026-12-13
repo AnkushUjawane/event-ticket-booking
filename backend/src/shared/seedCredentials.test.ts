@@ -21,7 +21,9 @@ describe('outside production', () => {
 describe('in production', () => {
   it('requires an admin email and password', () => {
     expect(() => resolveSeedCredentials(production())).toThrow(/SEED_ADMIN_EMAIL and SEED_ADMIN_PASSWORD/);
-    expect(() => resolveSeedCredentials(production({ SEED_ADMIN_EMAIL: 'a@b.co' }))).toThrow(/SEED_ADMIN_EMAIL and SEED_ADMIN_PASSWORD/);
+    expect(() => resolveSeedCredentials(production({ SEED_ADMIN_EMAIL: 'a@b.co' }))).toThrow(
+      /SEED_ADMIN_EMAIL and SEED_ADMIN_PASSWORD/,
+    );
   });
 
   it('never falls back to the local default password', () => {
@@ -29,9 +31,9 @@ describe('in production', () => {
   });
 
   it('rejects a short admin password', () => {
-    expect(() => resolveSeedCredentials(production({ SEED_ADMIN_EMAIL: 'a@b.co', SEED_ADMIN_PASSWORD: 'short-one' }))).toThrow(
-      /at least 12 characters/,
-    );
+    expect(() =>
+      resolveSeedCredentials(production({ SEED_ADMIN_EMAIL: 'a@b.co', SEED_ADMIN_PASSWORD: 'short-one' })),
+    ).toThrow(/at least 12 characters/);
   });
 
   it('seeds only the admin when no demo user is configured', () => {
@@ -41,27 +43,41 @@ describe('in production', () => {
 
   it('seeds a demo user when both values are given', () => {
     const result = resolveSeedCredentials(
-      production({ SEED_ADMIN_EMAIL: 'a@b.co', SEED_ADMIN_PASSWORD: strong, SEED_USER_EMAIL: 'u@b.co', SEED_USER_PASSWORD: strong }),
+      production({
+        SEED_ADMIN_EMAIL: 'a@b.co',
+        SEED_ADMIN_PASSWORD: strong,
+        SEED_USER_EMAIL: 'u@b.co',
+        SEED_USER_PASSWORD: strong,
+      }),
     );
     expect(result.user).toEqual({ email: 'u@b.co', password: strong });
   });
 
   it('rejects a half configured demo user', () => {
     expect(() =>
-      resolveSeedCredentials(production({ SEED_ADMIN_EMAIL: 'a@b.co', SEED_ADMIN_PASSWORD: strong, SEED_USER_EMAIL: 'u@b.co' })),
+      resolveSeedCredentials(
+        production({ SEED_ADMIN_EMAIL: 'a@b.co', SEED_ADMIN_PASSWORD: strong, SEED_USER_EMAIL: 'u@b.co' }),
+      ),
     ).toThrow(/SEED_USER_EMAIL and SEED_USER_PASSWORD/);
   });
 
   it('rejects a short demo user password', () => {
     expect(() =>
       resolveSeedCredentials(
-        production({ SEED_ADMIN_EMAIL: 'a@b.co', SEED_ADMIN_PASSWORD: strong, SEED_USER_EMAIL: 'u@b.co', SEED_USER_PASSWORD: 'short' }),
+        production({
+          SEED_ADMIN_EMAIL: 'a@b.co',
+          SEED_ADMIN_PASSWORD: strong,
+          SEED_USER_EMAIL: 'u@b.co',
+          SEED_USER_PASSWORD: 'short',
+        }),
       ),
     ).toThrow(/at least 12 characters/);
   });
 
   it('trims and lower-cases emails to match how login looks them up', () => {
-    const result = resolveSeedCredentials(production({ SEED_ADMIN_EMAIL: '  Boss@Example.COM ', SEED_ADMIN_PASSWORD: strong }));
+    const result = resolveSeedCredentials(
+      production({ SEED_ADMIN_EMAIL: '  Boss@Example.COM ', SEED_ADMIN_PASSWORD: strong }),
+    );
     expect(result.admin.email).toBe('boss@example.com');
   });
 });

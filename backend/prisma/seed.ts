@@ -1,6 +1,7 @@
 import 'dotenv/config';
 import bcrypt from 'bcryptjs';
 import { prisma } from '../src/db';
+import { resolveSeedCredentials, type Credentials } from '../src/shared/seedCredentials';
 
 const DAY_MS = 86400000;
 
@@ -93,19 +94,20 @@ const events = [
   },
 ];
 
-async function main() {
-  const passwordHash = await bcrypt.hash('Password123', 10);
+async function upsertAccount(name: string, credentials: Credentials, role: 'USER' | 'ADMIN') {
+  const passwordHash = await bcrypt.hash(credentials.password, 10);
+  await prisma.user.upsert({
+    where: { email: credentials.email },
+    update: { role, passwordHash },
+    create: { name, email: credentials.email, passwordHash, role },
+  });
+}
 
-  await prisma.user.upsert({
-    where: { email: 'admin@example.com' },
-    update: { role: 'ADMIN' },
-    create: { name: 'Admin', email: 'admin@example.com', passwordHash, role: 'ADMIN' },
-  });
-  await prisma.user.upsert({
-    where: { email: 'user@example.com' },
-    update: {},
-    create: { name: 'Demo User', email: 'user@example.com', passwordHash },
-  });
+async function main() {
+  const { admin, user } = resolveSeedCredentials(process.env);
+
+  await upsertAccount('Admin', admin, 'ADMIN');
+  if (user) await upsertAccount('Demo User', user, 'USER');
 
   for (const { days, hour, ...event } of events) {
     await prisma.event.upsert({
@@ -115,7 +117,12 @@ async function main() {
     });
   }
 
-  console.log(`Seeded ${events.length} events, admin@example.com and user@example.com (password: Password123)`);
+  console.log(`Seeded ${events.length} events, admin ${admin.email}${user ? ` and user ${user.email}` : ''}`);
 }
 
-main().finally(() => prisma.$disconnect());
+main()
+  .catch((error) => {
+    console.error(error.message);
+    process.exitCode = 1;
+  })
+  .finally(() => prisma.$disconnect());

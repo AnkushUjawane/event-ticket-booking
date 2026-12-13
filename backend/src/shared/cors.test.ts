@@ -34,12 +34,16 @@ describe('corsMiddleware', () => {
   });
 
   it('allows a configured origin', async () => {
-    const res = await request(appWith(['https://app.example'])).get('/ping').set('Origin', 'https://app.example');
+    const res = await request(appWith(['https://app.example']))
+      .get('/ping')
+      .set('Origin', 'https://app.example');
     expect(res.headers['access-control-allow-origin']).toBe('https://app.example');
   });
 
   it('does not allow an origin that is not configured', async () => {
-    const res = await request(appWith(['https://app.example'])).get('/ping').set('Origin', 'https://evil.example');
+    const res = await request(appWith(['https://app.example']))
+      .get('/ping')
+      .set('Origin', 'https://evil.example');
     expect(res.status).toBe(200);
     expect(res.headers['access-control-allow-origin']).toBeUndefined();
   });
