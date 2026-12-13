@@ -1,0 +1,238 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/ankush/Project/event-ticket-booking/frontend[39m
+      [2mCoverage enabled with [22m[33mv8[39m
+
+ [32m✓[39m src/auth.test.tsx[2m > [22mAuthProvider[2m > [22mstarts as a guest without calling the API when there is no token[32m 65[2mms[22m[39m
+ [32m✓[39m src/auth.test.tsx[2m > [22mAuthProvider[2m > [22mrestores the session from a stored token[32m 19[2mms[22m[39m
+ [32m✓[39m src/auth.test.tsx[2m > [22mAuthProvider[2m > [22mdiscards a stored token the server rejects[32m 11[2mms[22m[39m
+ [32m✓[39m src/components/AuthForm.test.tsx[2m > [22mAuthForm[2m > [22mlogin mode asks only for email and password[32m 233[2mms[22m[39m
+ [32m✓[39m src/components/AuthForm.test.tsx[2m > [22mAuthForm[2m > [22mregister mode also asks for a name[32m 16[2mms[22m[39m
+ [32m✓[39m src/auth.test.tsx[2m > [22mAuthProvider[2m > [22mlogs in, keeps the token and exposes the user[32m 187[2mms[22m[39m
+ [32m✓[39m src/pages/AdminPage.test.tsx[2m > [22madmin event list[2m > [22mshows the upcoming events with code, price and seats[32m 193[2mms[22m[39m
+ [32m✓[39m src/auth.test.tsx[2m > [22mAuthProvider[2m > [22mrejects a failed login with the server message and stays a guest[32m 61[2mms[22m[39m
+ [32m✓[39m src/auth.test.tsx[2m > [22mAuthProvider[2m > [22mregisters and then signs in[32m 36[2mms[22m[39m
+ [32m✓[39m src/auth.test.tsx[2m > [22mAuthProvider[2m > [22mlogs out and forgets the token[32m 50[2mms[22m[39m
+ [32m✓[39m src/auth.test.tsx[2m > [22mAuthProvider[2m > [22mends the session when the API later reports an expired token[32m 11[2mms[22m[39m
+ [32m✓[39m src/auth.test.tsx[2m > [22mAuthProvider[2m > [22mrefuses to be used outside the provider[32m 11[2mms[22m[39m
+ [32m✓[39m src/pages/authFlow.test.tsx[2m > [22mroute guards[2m > [22msends guests from /bookings to the login page[32m 272[2mms[22m[39m
+ [32m✓[39m src/pages/authFlow.test.tsx[2m > [22mroute guards[2m > [22msends guests from /admin to the login page[32m 28[2mms[22m[39m
+ [32m✓[39m src/pages/authFlow.test.tsx[2m > [22mroute guards[2m > [22mlets a signed-in user open their bookings[32m 44[2mms[22m[39m
+ [32m✓[39m src/pages/AdminPage.test.tsx[2m > [22madmin event list[2m > [22mshows an empty state[32m 32[2mms[22m[39m
+ [32m✓[39m src/pages/integration.test.tsx[2m > [22msession handling[2m > [22msends the user to the login page when the token expires while using the app[33m 316[2mms[22m[39m
+ [32m✓[39m src/pages/EventsPage.test.tsx[2m > [22mevents dashboard[2m > [22mlists upcoming events from the API[33m 348[2mms[22m[39m
+ [32m✓[39m src/pages/BookingsPage.test.tsx[2m > [22mMy Bookings page[2m > [22mlists bookings with their details and status[33m 348[2mms[22m[39m
+ [32m✓[39m src/components/AuthForm.test.tsx[2m > [22mAuthForm[2m > [22msubmits trimmed login credentials[33m 326[2mms[22m[39m
+ [32m✓[39m src/pages/EventsPage.test.tsx[2m > [22mevents dashboard[2m > [22mexplains when there are no upcoming events[32m 61[2mms[22m[39m
+ [32m✓[39m src/pages/authFlow.test.tsx[2m > [22mroute guards[2m > [22mkeeps normal users out of the admin area[32m 61[2mms[22m[39m
+ [32m✓[39m src/pages/authFlow.test.tsx[2m > [22mroute guards[2m > [22mlets admins into the admin area[32m 34[2mms[22m[39m
+ [32m✓[39m src/pages/integration.test.tsx[2m > [22msession handling[2m > [22msends a signed-in user away from the registration page[32m 70[2mms[22m[39m
+ [32m✓[39m src/pages/BookingsPage.test.tsx[2m > [22mMy Bookings page[2m > [22moffers cancellation only where the booking can still be cancelled[32m 77[2mms[22m[39m
+ [32m✓[39m src/pages/authFlow.test.tsx[2m > [22mroute guards[2m > [22msends signed-in users away from the login page[32m 80[2mms[22m[39m
+ [32m✓[39m src/pages/integration.test.tsx[2m > [22msession handling[2m > [22mtakes the user home from the not found page[32m 157[2mms[22m[39m
+ [32m✓[39m src/pages/EventsPage.test.tsx[2m > [22mevents dashboard[2m > [22mshows a load error with a retry that works[32m 181[2mms[22m[39m
+ [32m✓[39m src/pages/BookingsPage.test.tsx[2m > [22mMy Bookings page[2m > [22masks for confirmation, cancels and shows the updated list[32m 198[2mms[22m[39m
+ [32m✓[39m src/pages/AdminPage.test.tsx[2m > [22mcreating events[2m > [22mcreates an event with the entered details[33m 479[2mms[22m[39m
+ [32m✓[39m src/components/AuthForm.test.tsx[2m > [22mAuthForm[2m > [22msubmits registration details[33m 356[2mms[22m[39m
+ [32m✓[39m src/pages/BookingsPage.test.tsx[2m > [22mMy Bookings page[2m > [22mdoes nothing when the user keeps the booking[32m 158[2mms[22m[39m
+ [32m✓[39m src/pages/AdminPage.test.tsx[2m > [22mcreating events[2m > [22mshows validation messages and sends nothing for an empty form[32m 145[2mms[22m[39m
+ [32m✓[39m src/pages/integration.test.tsx[2m > [22msearch requests[2m > [22msends a venue filter[33m 332[2mms[22m[39m
+ [32m✓[39m src/pages/BookingsPage.test.tsx[2m > [22mMy Bookings page[2m > [22mreports a server refusal[32m 157[2mms[22m[39m
+ [32m✓[39m src/pages/BookingsPage.test.tsx[2m > [22mMy Bookings page[2m > [22minvites the user to browse events when there are no bookings[32m 32[2mms[22m[39m
+ [32m✓[39m src/pages/EventsPage.test.tsx[2m > [22msearching and filtering[2m > [22msearches by name[33m 327[2mms[22m[39m
+ [32m✓[39m src/pages/authFlow.test.tsx[2m > [22mlogin page[2m > [22msigns in and shows the events dashboard[33m 458[2mms[22m[39m
+ [32m✓[39m src/pages/BookingsPage.test.tsx[2m > [22mMy Bookings page[2m > [22mshows a load error[32m 42[2mms[22m[39m
+ [32m✓[39m src/components/AuthForm.test.tsx[2m > [22mAuthForm[2m > [22mblocks a short password on registration[32m 287[2mms[22m[39m
+ [32m✓[39m src/pages/integration.test.tsx[2m > [22msearch requests[2m > [22msends the date range as the start of the first day and the end of the last day[32m 174[2mms[22m[39m
+ [32m✓[39m src/pages/integration.test.tsx[2m > [22mEventCard[2m > [22mhandles a category it has no artwork for[32m 24[2mms[22m[39m
+ [32m✓[39m src/pages/AdminPage.test.tsx[2m > [22mcreating events[2m > [22mshows the duplicate event code error from the server and keeps the form open[32m 205[2mms[22m[39m
+ [32m✓[39m src/pages/EventsPage.test.tsx[2m > [22msearching and filtering[2m > [22mfilters by category[32m 166[2mms[22m[39m
+ [32m✓[39m src/pages/AdminPage.test.tsx[2m > [22mcreating events[2m > [22mcloses the form without saving[32m 100[2mms[22m[39m
+ [32m✓[39m src/components/AuthForm.test.tsx[2m > [22mAuthForm[2m > [22mblocks an invalid email[32m 241[2mms[22m[39m
+ [32m✓[39m src/components/AuthForm.test.tsx[2m > [22mAuthForm[2m > [22mshows a server error and disables the button while busy[32m 13[2mms[22m[39m
+ [32m✓[39m src/pages/authFlow.test.tsx[2m > [22mlogin page[2m > [22mshows the server message for wrong credentials[33m 312[2mms[22m[39m
+ [32m✓[39m src/pages/AdminPage.test.tsx[2m > [22mediting events[2m > [22mprefills the form, hides seats and saves the changes without seat counts[32m 142[2mms[22m[39m
+ [32m✓[39m src/pages/EventsPage.test.tsx[2m > [22msearching and filtering[2m > [22mfilters by price range[32m 271[2mms[22m[39m
+ [32m✓[39m src/pages/AdminPage.test.tsx[2m > [22mdeleting events[2m > [22masks first, then deletes and refreshes[32m 123[2mms[22m[39m
+ [32m✓[39m src/pages/EventsPage.test.tsx[2m > [22msearching and filtering[2m > [22msays so when nothing matches[33m 301[2mms[22m[39m
+ [32m✓[39m src/pages/AdminPage.test.tsx[2m > [22mdeleting events[2m > [22mdoes not delete when the admin keeps the event[32m 226[2mms[22m[39m
+ [32m✓[39m src/pages/authFlow.test.tsx[2m > [22mlogin page[2m > [22mreturns the user to the page they were trying to open[33m 423[2mms[22m[39m
+ [32m✓[39m src/pages/AdminPage.test.tsx[2m > [22mdeleting events[2m > [22mreports that an event with bookings cannot be deleted[32m 116[2mms[22m[39m
+ [32m✓[39m src/pages/EventsPage.test.tsx[2m > [22msearching and filtering[2m > [22mshows the backend validation message for a bad range[32m 166[2mms[22m[39m
+ [32m✓[39m src/pages/AdminPage.test.tsx[2m > [22madding seats[2m > [22madds the entered number of seats[32m 149[2mms[22m[39m
+ [32m✓[39m src/pages/AdminPage.test.tsx[2m > [22madding seats[2m > [22mrejects %p without calling the API[32m 114[2mms[22m[39m
+ [32m✓[39m src/pages/EventsPage.test.tsx[2m > [22msearching and filtering[2m > [22mresets the filters and reloads every upcoming event[32m 275[2mms[22m[39m
+ [32m✓[39m src/pages/AdminPage.test.tsx[2m > [22madding seats[2m > [22mrejects %p without calling the API[32m 127[2mms[22m[39m
+ [32m✓[39m src/pages/authFlow.test.tsx[2m > [22mregistration page[2m > [22mcreates the account, signs in and shows the dashboard[33m 442[2mms[22m[39m
+ [32m✓[39m src/pages/EventsPage.test.tsx[2m > [22mbooking tickets[2m > [22mbooks the chosen number of tickets and refreshes the seat count[32m 182[2mms[22m[39m
+ [32m✓[39m src/pages/AdminPage.test.tsx[2m > [22madding seats[2m > [22mrejects %p without calling the API[32m 118[2mms[22m[39m
+ [32m✓[39m src/pages/AdminPage.test.tsx[2m > [22madding seats[2m > [22mrejects %p without calling the API[32m 128[2mms[22m[39m
+ [32m✓[39m src/pages/EventsPage.test.tsx[2m > [22mbooking tickets[2m > [22mkeeps the dialog open and shows the server error with fresh seat numbers[32m 146[2mms[22m[39m
+ [32m✓[39m src/pages/AdminPage.test.tsx[2m > [22madding seats[2m > [22mshows a server error inside the dialog[32m 102[2mms[22m[39m
+ [32m✓[39m src/pages/EventsPage.test.tsx[2m > [22mbooking tickets[2m > [22mcloses the dialog and reports the error when the event is no longer listed[32m 149[2mms[22m[39m
+ [32m✓[39m src/pages/EventsPage.test.tsx[2m > [22mbooking tickets[2m > [22mdisables booking for a sold out event[32m 56[2mms[22m[39m
+ [32m✓[39m src/pages/authFlow.test.tsx[2m > [22mregistration page[2m > [22mshows the duplicate email message from the server[33m 393[2mms[22m[39m
+ [32m✓[39m src/pages/authFlow.test.tsx[2m > [22mlogging out[2m > [22mreturns to the landing page and forgets the token[32m 107[2mms[22m[39m
+ [32m✓[39m src/components/BookModal.test.tsx[2m > [22mBookModal[2m > [22mshows the event and starts with one ticket[32m 162[2mms[22m[39m
+ [32m✓[39m src/components/BookModal.test.tsx[2m > [22mBookModal[2m > [22mupdates the total as tickets change[32m 86[2mms[22m[39m
+ [32m✓[39m src/components/BookModal.test.tsx[2m > [22mBookModal[2m > [22mcannot exceed the seats available[32m 66[2mms[22m[39m
+ [32m✓[39m src/components/BookModal.test.tsx[2m > [22mBookModal[2m > [22mconfirms with the chosen number of tickets[32m 136[2mms[22m[39m
+ [32m✓[39m src/components/BookModal.test.tsx[2m > [22mBookModal[2m > [22mcloses from the cancel button[32m 40[2mms[22m[39m
+ [32m✓[39m src/components/BookModal.test.tsx[2m > [22mBookModal[2m > [22mcloses when escape is pressed[32m 33[2mms[22m[39m
+ [32m✓[39m src/components/BookModal.test.tsx[2m > [22mBookModal[2m > [22mdisables confirmation while a booking is in progress[32m 32[2mms[22m[39m
+ [32m✓[39m src/components/BookModal.test.tsx[2m > [22mBookModal[2m > [22mshows a server error message[32m 13[2mms[22m[39m
+ [32m✓[39m src/components/ConfirmDialog.test.tsx[2m > [22mConfirmDialog[2m > [22mshows the question as an accessible dialog[32m 165[2mms[22m[39m
+ [32m✓[39m src/components/ConfirmDialog.test.tsx[2m > [22mConfirmDialog[2m > [22mconfirms[32m 116[2mms[22m[39m
+ [32m✓[39m src/components/ConfirmDialog.test.tsx[2m > [22mConfirmDialog[2m > [22mcancels from the button[32m 30[2mms[22m[39m
+ [32m✓[39m src/components/ConfirmDialog.test.tsx[2m > [22mConfirmDialog[2m > [22mcancels with escape[32m 13[2mms[22m[39m
+ [32m✓[39m src/components/ConfirmDialog.test.tsx[2m > [22mConfirmDialog[2m > [22mdisables confirmation while busy[32m 12[2mms[22m[39m
+ [32m✓[39m src/components/EventCard.test.tsx[2m > [22mEventCard[2m > [22mshows the key event details[32m 202[2mms[22m[39m
+ [32m✓[39m src/components/EventCard.test.tsx[2m > [22mEventCard[2m > [22mlets the user book an available event[32m 77[2mms[22m[39m
+ [32m✓[39m src/components/EventCard.test.tsx[2m > [22mEventCard[2m > [22mwarns when few seats remain but stays bookable[32m 13[2mms[22m[39m
+ [32m✓[39m src/components/EventCard.test.tsx[2m > [22mEventCard[2m > [22mdisables booking when sold out[32m 12[2mms[22m[39m
+ [32m✓[39m src/components/EventCard.test.tsx[2m > [22mEventCard[2m > [22mdisables booking when the event has started[32m 10[2mms[22m[39m
+ [32m✓[39m src/components/EventCard.test.tsx[2m > [22mEventCard[2m > [22mdoes not call onBook for a disabled button[32m 26[2mms[22m[39m
+ [32m✓[39m src/pages/EventsPage.soldout.test.tsx[2m > [22mbooking an event that sells out while the dialog is open[2m > [22mkeeps the server message and blocks a second attempt[33m 503[2mms[22m[39m
+ [32m✓[39m src/components/BookModal.soldout.test.tsx[2m > [22mBookModal for an event with no seats left[2m > [22msays so and cannot be confirmed[33m 360[2mms[22m[39m
+ [32m✓[39m src/components/BookModal.soldout.test.tsx[2m > [22mBookModal for an event with no seats left[2m > [22mcan still be closed[32m 22[2mms[22m[39m
+ [32m✓[39m src/components/BookModal.soldout.test.tsx[2m > [22mBookModal for an event with no seats left[2m > [22mdoes not show the notice while seats remain[32m 17[2mms[22m[39m
+ [32m✓[39m src/App.test.tsx[2m > [22mApp[2m > [22mrenders the brand name[32m 299[2mms[22m[39m
+ [32m✓[39m src/App.test.tsx[2m > [22mApp[2m > [22mwelcomes guests with the hero and calls to action[32m 76[2mms[22m[39m
+ [32m✓[39m src/App.test.tsx[2m > [22mApp[2m > [22mshows the sign in page at /login[32m 53[2mms[22m[39m
+ [32m✓[39m src/App.test.tsx[2m > [22mApp[2m > [22mshows the registration page at /register[32m 37[2mms[22m[39m
+ [32m✓[39m src/App.test.tsx[2m > [22mApp[2m > [22mshows a not found page for unknown routes[32m 15[2mms[22m[39m
+ [32m✓[39m src/components/Navbar.test.tsx[2m > [22mNavbar[2m > [22mshows login and sign up links to guests[32m 220[2mms[22m[39m
+ [32m✓[39m src/components/Navbar.test.tsx[2m > [22mNavbar[2m > [22mshows bookings and the user name to signed-in users, without the admin link[32m 27[2mms[22m[39m
+ [32m✓[39m src/components/Navbar.test.tsx[2m > [22mNavbar[2m > [22mshows the admin link to admins[32m 26[2mms[22m[39m
+ [32m✓[39m src/components/Navbar.test.tsx[2m > [22mNavbar[2m > [22mlogs out when asked[32m 137[2mms[22m[39m
+ [32m✓[39m src/components/Toast.test.tsx[2m > [22mToast[2m > [22mshows a success message politely[32m 250[2mms[22m[39m
+ [32m✓[39m src/components/Toast.test.tsx[2m > [22mToast[2m > [22mannounces errors as alerts[32m 19[2mms[22m[39m
+ [32m✓[39m src/components/Toast.test.tsx[2m > [22mToast[2m > [22mcan be dismissed[32m 24[2mms[22m[39m
+ [32m✓[39m src/components/Toast.test.tsx[2m > [22mToast[2m > [22mdisappears on its own after a few seconds[32m 23[2mms[22m[39m
+ [32m✓[39m src/components/BookModal.seats.test.tsx[2m > [22mBookModal when seats change underneath it[2m > [22mlowers the selection when fewer seats remain[32m 107[2mms[22m[39m
+ [32m✓[39m src/components/BookModal.seats.test.tsx[2m > [22mBookModal when seats change underneath it[2m > [22mconfirms with the lowered number of tickets[32m 207[2mms[22m[39m
+ [32m✓[39m src/hooks/useLoader.test.tsx[2m > [22museLoader[2m > [22mstarts loading and then exposes the data[32m 100[2mms[22m[39m
+ [32m✓[39m src/hooks/useLoader.test.tsx[2m > [22museLoader[2m > [22mexposes the server error message[32m 56[2mms[22m[39m
+ [32m✓[39m src/hooks/useLoader.test.tsx[2m > [22museLoader[2m > [22mhides the details of unexpected errors[32m 56[2mms[22m[39m
+ [32m✓[39m src/hooks/useLoader.test.tsx[2m > [22museLoader[2m > [22mreload fetches again[32m 61[2mms[22m[39m
+ [32m✓[39m src/hooks/useLoader.test.tsx[2m > [22museLoader[2m > [22mfetches again when dependencies change[32m 9[2mms[22m[39m
+ [32m✓[39m src/hooks/useLoader.test.tsx[2m > [22museLoader[2m > [22mignores a slow response that was superseded by a newer request[32m 56[2mms[22m[39m
+ [32m✓[39m src/components/TicketPicker.test.tsx[2m > [22mTicketPicker[2m > [22masks for one more ticket when increasing[32m 177[2mms[22m[39m
+ [32m✓[39m src/components/TicketPicker.test.tsx[2m > [22mTicketPicker[2m > [22masks for one fewer ticket when decreasing[32m 72[2mms[22m[39m
+ [32m✓[39m src/components/TicketPicker.test.tsx[2m > [22mTicketPicker[2m > [22mcannot go below one ticket[32m 29[2mms[22m[39m
+ [32m✓[39m src/components/TicketPicker.test.tsx[2m > [22mTicketPicker[2m > [22mcannot go above the maximum[32m 21[2mms[22m[39m
+ [32m✓[39m src/components/TicketPicker.test.tsx[2m > [22mTicketPicker[2m > [22mclamps a typed value to the maximum[32m 12[2mms[22m[39m
+ [32m✓[39m src/hooks/useEscape.test.tsx[2m > [22museEscape[2m > [22mcalls the handler when escape is pressed[32m 39[2mms[22m[39m
+ [32m✓[39m src/hooks/useEscape.test.tsx[2m > [22museEscape[2m > [22mignores other keys[32m 6[2mms[22m[39m
+ [32m✓[39m src/hooks/useEscape.test.tsx[2m > [22museEscape[2m > [22mstops listening after unmount[32m 3[2mms[22m[39m
+ [32m✓[39m src/api.test.ts[2m > [22mrequest basics[2m > [22mcalls the /api prefix with JSON headers[32m 8[2mms[22m[39m
+ [32m✓[39m src/api.test.ts[2m > [22mrequest basics[2m > [22madds the bearer token when one is stored[32m 4[2mms[22m[39m
+ [32m✓[39m src/api.test.ts[2m > [22mrequest basics[2m > [22msends no Authorization header without a token[32m 1[2mms[22m[39m
+ [32m✓[39m src/api.test.ts[2m > [22mrequest basics[2m > [22mreturns the parsed response body[32m 3[2mms[22m[39m
+ [32m✓[39m src/api.test.ts[2m > [22mrequest basics[2m > [22mreturns undefined for 204 responses[32m 2[2mms[22m[39m
+ [32m✓[39m src/api.test.ts[2m > [22merrors[2m > [22mthrows an ApiError carrying the status and the server message[32m 3[2mms[22m[39m
+ [32m✓[39m src/api.test.ts[2m > [22merrors[2m > [22muses a generic message when the error body is not JSON[32m 1[2mms[22m[39m
+ [32m✓[39m src/api.test.ts[2m > [22merrors[2m > [22mturns a network failure into a friendly ApiError[32m 2[2mms[22m[39m
+ [32m✓[39m src/api.test.ts[2m > [22merrors[2m > [22mshows only ApiError messages to users[32m 1[2mms[22m[39m
+ [32m✓[39m src/api.test.ts[2m > [22munauthorized handler[2m > [22mruns on a 401 when a token was sent[32m 2[2mms[22m[39m
+ [32m✓[39m src/api.test.ts[2m > [22munauthorized handler[2m > [22mdoes not run when no token was sent[32m 1[2mms[22m[39m
+ [32m✓[39m src/api.test.ts[2m > [22munauthorized handler[2m > [22mdoes not run for failed logins[32m 1[2mms[22m[39m
+ [32m✓[39m src/api.test.ts[2m > [22mendpoints[2m > [22mbuilds search queries without empty values[32m 1[2mms[22m[39m
+ [32m✓[39m src/api.test.ts[2m > [22mendpoints[2m > [22mcalls the plain search path when there are no filters[32m 0[2mms[22m[39m
+ [32m✓[39m src/api.test.ts[2m > [22mendpoints[2m > [22mbooks tickets[32m 1[2mms[22m[39m
+ [32m✓[39m src/api.test.ts[2m > [22mendpoints[2m > [22madds seats[32m 1[2mms[22m[39m
+ [32m✓[39m src/api.test.ts[2m > [22mendpoints[2m > [22mcancels a booking[32m 1[2mms[22m[39m
+ [32m✓[39m src/api.test.ts[2m > [22mendpoints[2m > [22mlogs in with credentials[32m 1[2mms[22m[39m
+ [32m✓[39m src/lib/eventForm.test.ts[2m > [22mvalidateEventForm[2m > [22maccepts a complete form[32m 4[2mms[22m[39m
+ [32m✓[39m src/lib/eventForm.test.ts[2m > [22mvalidateEventForm[2m > [22mrejects blank code[32m 2[2mms[22m[39m
+ [32m✓[39m src/lib/eventForm.test.ts[2m > [22mvalidateEventForm[2m > [22mrejects blank name[32m 0[2mms[22m[39m
+ [32m✓[39m src/lib/eventForm.test.ts[2m > [22mvalidateEventForm[2m > [22mrejects blank venue[32m 0[2mms[22m[39m
+ [32m✓[39m src/lib/eventForm.test.ts[2m > [22mvalidateEventForm[2m > [22mrejects missing date[32m 0[2mms[22m[39m
+ [32m✓[39m src/lib/eventForm.test.ts[2m > [22mvalidateEventForm[2m > [22mrejects past date[32m 0[2mms[22m[39m
+ [32m✓[39m src/lib/eventForm.test.ts[2m > [22mvalidateEventForm[2m > [22mrejects blank price[32m 0[2mms[22m[39m
+ [32m✓[39m src/lib/eventForm.test.ts[2m > [22mvalidateEventForm[2m > [22mrejects negative price[32m 0[2mms[22m[39m
+ [32m✓[39m src/lib/eventForm.test.ts[2m > [22mvalidateEventForm[2m > [22mrejects blank seats[32m 0[2mms[22m[39m
+ [32m✓[39m src/lib/eventForm.test.ts[2m > [22mvalidateEventForm[2m > [22mrejects fractional seats[32m 0[2mms[22m[39m
+ [32m✓[39m src/lib/eventForm.test.ts[2m > [22mvalidateEventForm[2m > [22mrejects negative seats[32m 0[2mms[22m[39m
+ [32m✓[39m src/lib/eventForm.test.ts[2m > [22mvalidateEventForm[2m > [22mdoes not ask for seats when editing[32m 0[2mms[22m[39m
+ [32m✓[39m src/lib/eventForm.test.ts[2m > [22mpayloads[2m > [22mbuilds a create payload with trimmed text and numeric fields[32m 1[2mms[22m[39m
+ [32m✓[39m src/lib/eventForm.test.ts[2m > [22mpayloads[2m > [22mnever includes seats in an update payload[32m 1[2mms[22m[39m
+ [32m✓[39m src/lib/eventForm.test.ts[2m > [22mform values[2m > [22mround-trips a local date and time[32m 0[2mms[22m[39m
+ [32m✓[39m src/lib/eventForm.test.ts[2m > [22mform values[2m > [22mprefills the form from an event[32m 1[2mms[22m[39m
+ [32m✓[39m src/lib/lib.test.ts[2m > [22mformatPrice[2m > [22mformats whole rupee amounts without decimals[32m 4[2mms[22m[39m
+ [32m✓[39m src/lib/lib.test.ts[2m > [22mformatPrice[2m > [22mkeeps two decimals for fractional amounts[32m 0[2mms[22m[39m
+ [32m✓[39m src/lib/lib.test.ts[2m > [22mformatPrice[2m > [22mformats zero[32m 0[2mms[22m[39m
+ [32m✓[39m src/lib/lib.test.ts[2m > [22mformatDateTime[2m > [22mshows day, month, year and time[32m 1[2mms[22m[39m
+ [32m✓[39m src/lib/lib.test.ts[2m > [22mgetEventStatus[2m > [22mis started once the start time has passed[32m 0[2mms[22m[39m
+ [32m✓[39m src/lib/lib.test.ts[2m > [22mgetEventStatus[2m > [22mis started exactly at the start time[32m 0[2mms[22m[39m
+ [32m✓[39m src/lib/lib.test.ts[2m > [22mgetEventStatus[2m > [22mprefers started over sold out[32m 1[2mms[22m[39m
+ [32m✓[39m src/lib/lib.test.ts[2m > [22mgetEventStatus[2m > [22mis sold out with no seats left[32m 0[2mms[22m[39m
+ [32m✓[39m src/lib/lib.test.ts[2m > [22mgetEventStatus[2m > [22mis low with ten seats or fewer[32m 0[2mms[22m[39m
+ [32m✓[39m src/lib/lib.test.ts[2m > [22mgetEventStatus[2m > [22mis available with more than ten seats[32m 0[2mms[22m[39m
+ [32m✓[39m src/lib/lib.test.ts[2m > [22mcanBookEvent[2m > [22mavailable -> true[32m 0[2mms[22m[39m
+ [32m✓[39m src/lib/lib.test.ts[2m > [22mcanBookEvent[2m > [22mlow -> true[32m 0[2mms[22m[39m
+ [32m✓[39m src/lib/lib.test.ts[2m > [22mcanBookEvent[2m > [22msold-out -> false[32m 0[2mms[22m[39m
+ [32m✓[39m src/lib/lib.test.ts[2m > [22mcanBookEvent[2m > [22mstarted -> false[32m 0[2mms[22m[39m
+ [32m✓[39m src/lib/lib.test.ts[2m > [22mclampTickets[2m > [22mclamp(%p, max %p) = %p[32m 0[2mms[22m[39m
+ [32m✓[39m src/lib/lib.test.ts[2m > [22mclampTickets[2m > [22mclamp(%p, max %p) = %p[32m 0[2mms[22m[39m
+ [32m✓[39m src/lib/lib.test.ts[2m > [22mclampTickets[2m > [22mclamp(%p, max %p) = %p[32m 0[2mms[22m[39m
+ [32m✓[39m src/lib/lib.test.ts[2m > [22mclampTickets[2m > [22mclamp(%p, max %p) = %p[32m 0[2mms[22m[39m
+ [32m✓[39m src/lib/lib.test.ts[2m > [22mclampTickets[2m > [22mclamp(%p, max %p) = %p[32m 1[2mms[22m[39m
+ [32m✓[39m src/lib/lib.test.ts[2m > [22mclampTickets[2m > [22mclamp(%p, max %p) = %p[32m 1[2mms[22m[39m
+ [32m✓[39m src/lib/lib.test.ts[2m > [22mclampTickets[2m > [22mclamp(%p, max %p) = %p[32m 0[2mms[22m[39m
+ [32m✓[39m src/lib/filters.test.ts[2m > [22mhasActiveFilters[2m > [22mis false for the empty form[32m 6[2mms[22m[39m
+ [32m✓[39m src/lib/filters.test.ts[2m > [22mhasActiveFilters[2m > [22mignores whitespace-only values[32m 1[2mms[22m[39m
+ [32m✓[39m src/lib/filters.test.ts[2m > [22mhasActiveFilters[2m > [22mis true when any filter has a value[32m 0[2mms[22m[39m
+ [32m✓[39m src/lib/filters.test.ts[2m > [22mtoSearchParams[2m > [22momits empty filters[32m 1[2mms[22m[39m
+ [32m✓[39m src/lib/filters.test.ts[2m > [22mtoSearchParams[2m > [22mtrims text values[32m 0[2mms[22m[39m
+ [32m✓[39m src/lib/filters.test.ts[2m > [22mtoSearchParams[2m > [22mpasses category and price range through[32m 0[2mms[22m[39m
+ [32m✓[39m src/lib/filters.test.ts[2m > [22mtoSearchParams[2m > [22mturns the date range into the start of the first day and the end of the last day[32m 0[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m23 passed[39m[22m[90m (23)[39m
+[2m      Tests [22m [1m[32m184 passed[39m[22m[90m (184)[39m
+[2m   Start at [22m 09:15:31
+[2m   Duration [22m 10.02s[2m (environment 49%, tests 29%, setup 11%, import 7%, worker 3%, transform 1%)[22m
+
+[2mEnvironment [22m [33mjsdom was created 23 times[39m[2m · 27.79s total, 49% of tracked time[22m
+[2m            [22m [2mcreate it once per worker with [22m[33mpool: 'vmThreads'[39m[2m (keeps per-file isolation) or [22m[33misolate: false[39m[2m (shares it across files)[22m
+[2m            [22m [2mlearn more: https://vitest.dev/guide/improving-performance#test-environments[22m
+
+[34m % [39m[2mCoverage report from [22m[33mv8[39m
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |    97.9 |       96 |   97.46 |   99.25 |                   
+ src               |     100 |    94.44 |     100 |     100 |                   
+  App.tsx          |     100 |      100 |     100 |     100 |                   
+  api.ts           |     100 |      100 |     100 |     100 |                   
+  auth.tsx         |     100 |       75 |     100 |     100 | 35-39             
+ src/components    |   97.63 |    97.14 |   97.87 |     100 |                   
+  ...atsDialog.tsx |     100 |      100 |     100 |     100 |                   
+  AuthForm.tsx     |   92.85 |     93.1 |     100 |     100 | 20,23             
+  BookModal.tsx    |     100 |      100 |     100 |     100 |                   
+  ...irmDialog.tsx |     100 |    83.33 |     100 |     100 | 34                
+  EventCard.tsx    |     100 |      100 |     100 |     100 |                   
+  EventForm.tsx    |     100 |      100 |     100 |     100 |                   
+  HeroBanner.tsx   |     100 |      100 |     100 |     100 |                   
+  Navbar.tsx       |     100 |      100 |     100 |     100 |                   
+  PageSpinner.tsx  |     100 |      100 |     100 |     100 |                   
+  RouteGuards.tsx  |     100 |      100 |     100 |     100 |                   
+  TicketPicker.tsx |     100 |      100 |     100 |     100 |                   
+  Toast.tsx        |      95 |      100 |    90.9 |     100 |                   
+ src/hooks         |     100 |    83.33 |     100 |     100 |                   
+  useEscape.ts     |     100 |      100 |     100 |     100 |                   
+  useLoader.ts     |     100 |       75 |     100 |     100 | 25                
+ src/lib           |     100 |      100 |     100 |     100 |                   
+  eventForm.ts     |     100 |      100 |     100 |     100 |                   
+  eventStatus.ts   |     100 |      100 |     100 |     100 |                   
+  filters.ts       |     100 |      100 |     100 |     100 |                   
+  format.ts        |     100 |      100 |     100 |     100 |                   
+  tickets.ts       |     100 |      100 |     100 |     100 |                   
+ src/pages         |   95.65 |    94.54 |   93.75 |   97.98 |                   
+  AdminPage.tsx    |   93.22 |    90.62 |   86.66 |   96.42 | 105,173           
+  AuthPage.tsx     |     100 |      100 |     100 |     100 |                   
+  BookingsPage.tsx |      92 |    96.29 |   88.88 |   95.45 | 52                
+  EventsPage.tsx   |      98 |    94.28 |     100 |     100 | 47-51             
+  LandingPage.tsx  |     100 |      100 |     100 |     100 |                   
+  LoginPage.tsx    |     100 |      100 |     100 |     100 |                   
+  RegisterPage.tsx |     100 |      100 |     100 |     100 |                   
+-------------------|---------|----------|---------|---------|-------------------
