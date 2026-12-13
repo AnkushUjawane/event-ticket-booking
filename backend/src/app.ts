@@ -1,14 +1,15 @@
-import cors from 'cors';
 import express from 'express';
+import { config } from './config';
 import { authenticate } from './modules/auth/auth.middleware';
-import { errorHandler } from './shared/errorHandler';
 import { authRouter } from './modules/auth/auth.routes';
 import { bookingRouter } from './modules/bookings/booking.routes';
 import { eventRouter } from './modules/events/event.routes';
+import { corsMiddleware } from './shared/cors';
+import { errorHandler } from './shared/errorHandler';
 
 export const app = express();
 
-app.use(cors());
+app.use(corsMiddleware(config.corsOrigins));
 app.use(express.json());
 
 app.get('/api/health', (_req, res) => {
