@@ -12,7 +12,8 @@
     "db:test:migrate": "DATABASE_URL=postgresql://ticket:ticket@localhost:5432/ticket_test prisma migrate deploy",
     "db:studio": "prisma studio",
     "seed": "ts-node prisma/seed.ts",
-    "test:report": "../scripts/test-report.sh"
+    "test:report": "../scripts/test-report.sh",
+    "typecheck": "tsc --noEmit"
   },
   "keywords": [],
   "author": "",
