@@ -1,6 +1,6 @@
 import { Prisma } from '@prisma/client';
-import { prisma } from '../src/db';
-import { resetDb } from './helpers';
+import { prisma } from './db';
+import { resetDb } from './testing/helpers';
 
 const userData = { name: 'Asha', email: 'asha@example.com', passwordHash: 'hash' };
 const eventData = {

@@ -1,8 +1,8 @@
 import { Event as EventRecord, Prisma } from '@prisma/client';
 import { z } from 'zod';
-import { prisma } from '../db';
-import { conflict, notFound } from '../errors';
-import { isPrismaError } from '../prismaErrors';
+import { prisma } from '../../db';
+import { conflict, notFound } from '../../shared/errors';
+import { isPrismaError } from '../../shared/prismaErrors';
 
 const DUPLICATE_CODE_MESSAGE = 'Event code already exists. Please choose a unique event code.';
 

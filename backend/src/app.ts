@@ -1,10 +1,10 @@
 import cors from 'cors';
 import express from 'express';
-import { authenticate } from './middleware/auth';
-import { errorHandler } from './middleware/error';
-import { authRouter } from './routes/auth.routes';
-import { bookingRouter } from './routes/booking.routes';
-import { eventRouter } from './routes/event.routes';
+import { authenticate } from './modules/auth/auth.middleware';
+import { errorHandler } from './shared/errorHandler';
+import { authRouter } from './modules/auth/auth.routes';
+import { bookingRouter } from './modules/bookings/booking.routes';
+import { eventRouter } from './modules/events/event.routes';
 
 export const app = express();
 

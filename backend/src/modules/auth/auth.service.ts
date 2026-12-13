@@ -1,9 +1,9 @@
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { z } from 'zod';
-import { config } from '../config';
-import { prisma } from '../db';
-import { conflict, unauthorized } from '../errors';
+import { config } from '../../config';
+import { prisma } from '../../db';
+import { conflict, unauthorized } from '../../shared/errors';
 
 export const registerSchema = z.object({
   name: z.string().trim().min(1, 'Name is required'),

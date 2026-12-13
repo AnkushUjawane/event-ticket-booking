@@ -1,7 +1,7 @@
 import { Router } from 'express';
-import { asyncHandler } from '../middleware/asyncHandler';
-import { authenticate } from '../middleware/auth';
-import * as authService from '../services/auth.service';
+import { asyncHandler } from '../../shared/asyncHandler';
+import { authenticate } from './auth.middleware';
+import * as authService from './auth.service';
 
 export const authRouter = Router();
 

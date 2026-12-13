@@ -1,8 +1,8 @@
 import { Router } from 'express';
-import { asyncHandler } from '../middleware/asyncHandler';
-import { requireAdmin } from '../middleware/auth';
-import * as bookingService from '../services/booking.service';
-import * as eventService from '../services/event.service';
+import { asyncHandler } from '../../shared/asyncHandler';
+import { requireAdmin } from '../auth/auth.middleware';
+import * as bookingService from '../bookings/booking.service';
+import * as eventService from './event.service';
 
 export const eventRouter = Router();
 

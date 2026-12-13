@@ -1,11 +1,11 @@
 import { NextFunction, Request, Response } from 'express';
 import request from 'supertest';
-import { app } from '../src/app';
-import { prisma } from '../src/db';
-import { HttpError } from '../src/errors';
-import { asyncHandler } from '../src/middleware/asyncHandler';
-import { errorHandler } from '../src/middleware/error';
-import { auth, makeUser, resetDb } from './helpers';
+import { app } from '../app';
+import { prisma } from '../db';
+import { HttpError } from './errors';
+import { asyncHandler } from './asyncHandler';
+import { errorHandler } from './errorHandler';
+import { auth, makeUser, resetDb } from '../testing/helpers';
 
 afterAll(() => prisma.$disconnect());
 
@@ -51,7 +51,7 @@ describe('config', () => {
     delete process.env.JWT_SECRET;
     try {
       jest.isolateModules(() => {
-        expect(() => require('../src/config')).toThrow('JWT_SECRET is not set');
+        expect(() => require('../config')).toThrow('JWT_SECRET is not set');
       });
     } finally {
       process.env.JWT_SECRET = original;

@@ -1,7 +1,7 @@
 import request from 'supertest';
-import { app } from '../src/app';
-import { prisma } from '../src/db';
-import { auth, createEvent, eventPayload, futureDate, makeUser, resetDb } from './helpers';
+import { app } from '../../app';
+import { prisma } from '../../db';
+import { auth, createEvent, eventPayload, futureDate, makeUser, resetDb } from '../../testing/helpers';
 
 let admin: { token: string; id: string };
 let user: { token: string; id: string };

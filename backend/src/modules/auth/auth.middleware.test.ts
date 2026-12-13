@@ -1,5 +1,5 @@
 import { Request, Response } from 'express';
-import { requireAdmin } from '../src/middleware/auth';
+import { requireAdmin } from './auth.middleware';
 
 const run = (user?: { id: string; role: 'USER' | 'ADMIN' }) => {
   const next = jest.fn();

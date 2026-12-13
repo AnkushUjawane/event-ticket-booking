@@ -1,6 +1,6 @@
 import { NextFunction, Request, Response } from 'express';
 import { ZodError } from 'zod';
-import { HttpError } from '../errors';
+import { HttpError } from './errors';
 
 interface BodyParserError {
   status: number;

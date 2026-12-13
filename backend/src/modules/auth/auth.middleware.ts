@@ -1,7 +1,7 @@
 import { NextFunction, Request, Response } from 'express';
 import jwt from 'jsonwebtoken';
-import { config } from '../config';
-import { forbidden, unauthorized } from '../errors';
+import { config } from '../../config';
+import { forbidden, unauthorized } from '../../shared/errors';
 
 export interface AuthUser {
   id: string;

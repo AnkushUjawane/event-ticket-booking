@@ -1,6 +1,6 @@
 import request from 'supertest';
-import { app } from '../src/app';
-import { prisma } from '../src/db';
+import { app } from '../app';
+import { prisma } from '../db';
 
 export const resetDb = async () => {
   await prisma.$executeRawUnsafe('TRUNCATE "Booking","Event","User" RESTART IDENTITY CASCADE');

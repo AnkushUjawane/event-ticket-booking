@@ -1,6 +1,6 @@
 import { Router } from 'express';
-import { asyncHandler } from '../middleware/asyncHandler';
-import * as bookingService from '../services/booking.service';
+import { asyncHandler } from '../../shared/asyncHandler';
+import * as bookingService from './booking.service';
 
 export const bookingRouter = Router();
 

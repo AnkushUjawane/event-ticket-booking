@@ -1,8 +1,8 @@
 import jwt from 'jsonwebtoken';
 import request from 'supertest';
-import { app } from '../src/app';
-import { prisma } from '../src/db';
-import { resetDb } from './helpers';
+import { app } from '../../app';
+import { prisma } from '../../db';
+import { resetDb } from '../../testing/helpers';
 
 const credentials = { name: 'Asha', email: 'asha@example.com', password: 'Password123' };
 

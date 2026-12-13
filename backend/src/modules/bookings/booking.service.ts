@@ -1,8 +1,8 @@
 import { Prisma } from '@prisma/client';
 import { z } from 'zod';
-import { prisma } from '../db';
-import { conflict, forbidden, notFound } from '../errors';
-import { serializeEvent } from './event.service';
+import { prisma } from '../../db';
+import { conflict, forbidden, notFound } from '../../shared/errors';
+import { serializeEvent } from '../events/event.service';
 
 const TICKETS_MESSAGE = 'Tickets must be a whole number of at least 1';
 
