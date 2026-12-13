@@ -5,6 +5,7 @@ import { ConfirmDialog } from '../../components/ConfirmDialog';
 import { EventForm } from '../../components/EventForm';
 import { PageSpinner } from '../../components/PageSpinner';
 import { useToast } from '../../components/Toast';
+import { ErrorBanner } from '../../components/ErrorBanner';
 import { useLoader } from '../../hooks/useLoader';
 import { toCreatePayload, toUpdatePayload, type EventFormValues } from '../../lib/eventForm';
 import { formatDateTime, formatPrice } from '../../lib/format';
@@ -99,14 +100,7 @@ export function AdminPage() {
 
       {loading && !events && <PageSpinner />}
 
-      {error && (
-        <div role="alert" className="mt-6 flex items-center justify-between gap-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">
-          <p>{error}</p>
-          <button type="button" className="btn-ghost" onClick={() => void reload()}>
-            Try again
-          </button>
-        </div>
-      )}
+      {error && <ErrorBanner message={error} className="mt-6" onRetry={() => void reload()} />}
 
       {events && events.length === 0 && !error && (
         <div className="mt-8 rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center">
