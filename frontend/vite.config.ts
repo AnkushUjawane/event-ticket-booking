@@ -16,6 +16,7 @@ export default defineConfig({
       provider: 'v8',
       include: ['src/**/*.{ts,tsx}'],
       exclude: ['src/main.tsx', 'src/types.ts', 'src/setupTests.ts', 'src/testUtils.ts', 'src/testRender.tsx', 'src/**/*.test.{ts,tsx}'],
+      thresholds: { statements: 90, branches: 80, functions: 85, lines: 90 },
     },
   },
 });
